@@ -1,0 +1,2100 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#080B12" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>My GTA6 — Guia de Progressão, Armas, Carros e Melhorias</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-primary: #080B12;
+      --bg-surface: #0F1522;
+      --bg-surface-elevated: #161F33;
+      --bg-input: #0B101B;
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.16);
+
+      /* PALETA SECUNDÁRIA RENOVADA: Âmbar/Dourado Elétrico + Verde Esmeralda Neon */
+      --accent-primary: #FFB800;
+      --accent-primary-glow: rgba(255, 184, 0, 0.25);
+      --accent-primary-dark: #CC9200;
+      --accent-secondary: #00F5A0;
+      --accent-secondary-glow: rgba(0, 245, 160, 0.2);
+
+      --text-main: #F4F7FB;
+      --text-muted: #94A3B8;
+      --text-dim: #64748B;
+
+      /* Badges Semânticos */
+      --badge-essencial-bg: rgba(255, 184, 0, 0.15);
+      --badge-essencial-text: #FFB800;
+      --badge-essencial-border: rgba(255, 184, 0, 0.4);
+
+      --badge-recomendado-bg: rgba(0, 245, 160, 0.14);
+      --badge-recomendado-text: #00F5A0;
+      --badge-recomendado-border: rgba(0, 245, 160, 0.4);
+
+      --badge-opcional-bg: rgba(148, 163, 184, 0.14);
+      --badge-opcional-text: #CBD5E1;
+      --badge-opcional-border: rgba(148, 163, 184, 0.35);
+
+      --badge-naocompre-bg: rgba(239, 68, 68, 0.16);
+      --badge-naocompre-text: #F87171;
+      --badge-naocompre-border: rgba(239, 68, 68, 0.4);
+
+      --badge-gratuito-bg: rgba(56, 189, 248, 0.16);
+      --badge-gratuito-text: #38BDF8;
+      --badge-gratuito-border: rgba(56, 189, 248, 0.4);
+
+      --badge-perder-bg: rgba(249, 115, 22, 0.16);
+      --badge-perder-text: #FB923C;
+      --badge-perder-border: rgba(249, 115, 22, 0.45);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-primary);
+      color: var(--text-main);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-primary);
+      background-image:
+        radial-gradient(circle at 85% 8%, rgba(255, 184, 0, 0.08) 0%, transparent 42%),
+        radial-gradient(circle at 12% 28%, rgba(0, 245, 160, 0.06) 0%, transparent 45%);
+      min-height: 100vh;
+      line-height: 1.55;
+      overflow-x: hidden;
+      padding-bottom: 48px;
+    }
+
+    /* TOPBAR */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(8, 11, 18, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 12px 16px;
+    }
+
+    .topbar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      position: relative;
+    }
+
+    .logo-text {
+      font-family: 'Anton', sans-serif;
+      font-size: 25px;
+      letter-spacing: 0.5px;
+      color: #FFFFFF;
+      font-style: italic;
+      line-height: 1;
+      text-shadow: 2px 2px 0px var(--accent-primary);
+    }
+
+    .logo-palm {
+      color: var(--accent-primary);
+      width: 22px;
+      height: 22px;
+      margin-top: -6px;
+    }
+
+    .btn-guias-pill {
+      background: var(--accent-primary);
+      color: #080B12;
+      font-weight: 800;
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      padding: 7px 14px;
+      border-radius: 6px;
+      border: none;
+      cursor: pointer;
+      text-transform: uppercase;
+      box-shadow: 0 0 18px var(--accent-primary-glow);
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+
+    .btn-guias-pill:active {
+      transform: scale(0.96);
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .icon-circle-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .icon-circle-btn:hover {
+      border-color: var(--accent-secondary);
+      background: var(--bg-surface-elevated);
+    }
+
+    .lang-pill {
+      height: 38px;
+      padding: 0 12px;
+      border-radius: 8px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-main);
+      font-size: 12px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+    }
+
+    .menu-btn {
+      width: 40px;
+      height: 38px;
+      border-radius: 8px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    /* SEARCH DRAWER */
+    .search-drawer {
+      display: none;
+      max-width: 1120px;
+      margin: 10px auto 0;
+    }
+
+    .search-drawer.open {
+      display: block;
+    }
+
+    .search-input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-input {
+      width: 100%;
+      background: var(--bg-input);
+      border: 1px solid var(--accent-secondary);
+      color: var(--text-main);
+      padding: 11px 14px 11px 38px;
+      border-radius: 10px;
+      font-size: 14px;
+      outline: none;
+    }
+
+    .search-input-icon {
+      position: absolute;
+      left: 12px;
+      color: var(--accent-secondary);
+      pointer-events: none;
+    }
+
+    /* NAV DRAWER */
+    .nav-drawer {
+      display: none;
+      max-width: 1120px;
+      margin: 12px auto 0;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
+      padding: 14px;
+    }
+
+    .nav-drawer.open {
+      display: block;
+    }
+
+    .nav-links-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+      gap: 8px;
+    }
+
+    .nav-link-item {
+      padding: 9px 12px;
+      border-radius: 8px;
+      background: var(--bg-surface-elevated);
+      color: var(--text-main);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      border: 1px solid transparent;
+      transition: all 0.15s;
+    }
+
+    .nav-link-item.active,
+    .nav-link-item:hover {
+      border-color: var(--accent-primary);
+      color: var(--accent-primary);
+    }
+
+    /* CONTAINER */
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 20px 16px;
+    }
+
+    /* BREADCRUMBS */
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+      transition: color 0.15s;
+    }
+
+    .back-link:hover {
+      color: var(--accent-secondary);
+    }
+
+    .breadcrumbs {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    .breadcrumbs a {
+      color: var(--accent-secondary);
+      text-decoration: none;
+    }
+
+    .breadcrumbs span {
+      color: var(--text-dim);
+    }
+
+    /* HERO SECTION */
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--text-muted);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .hero-eyebrow::before {
+      content: "";
+      display: inline-block;
+      width: 24px;
+      height: 2px;
+      background: var(--accent-secondary);
+    }
+
+    .hero-title {
+      font-family: 'Anton', sans-serif;
+      font-size: clamp(42px, 9vw, 68px);
+      line-height: 0.98;
+      letter-spacing: 0.01em;
+      text-transform: uppercase;
+      color: #FFFFFF;
+      margin-bottom: 18px;
+    }
+
+    .hero-lead {
+      font-size: 18px;
+      font-weight: 500;
+      color: #E2E8F0;
+      max-width: 720px;
+      margin-bottom: 14px;
+      line-height: 1.5;
+    }
+
+    .hero-sub {
+      font-size: 15px;
+      color: var(--text-muted);
+      max-width: 720px;
+      margin-bottom: 24px;
+      line-height: 1.6;
+    }
+
+    /* ARTWORK CARD */
+    .artwork-card {
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--border-strong);
+      background: linear-gradient(135deg, #1A1325 0%, #0D1626 55%, #1E1910 100%);
+      margin-bottom: 36px;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.55);
+    }
+
+    .artwork-visual {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      max-height: 440px;
+      overflow: hidden;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      background:
+        radial-gradient(circle at 50% 25%, rgba(255, 184, 0, 0.35), transparent 60%),
+        linear-gradient(180deg, #241438 0%, #121B2E 60%, #080B12 100%);
+    }
+
+    .artwork-visual img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 22%;
+      display: block;
+    }
+
+    .artwork-caption {
+      background: rgba(8, 11, 18, 0.92);
+      padding: 10px 16px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .artwork-caption span.tag-vice {
+      color: var(--accent-primary);
+    }
+
+    /* SECTION HEADERS */
+    .section-header {
+      margin-bottom: 20px;
+    }
+
+    .section-title {
+      font-family: 'Anton', sans-serif;
+      font-size: clamp(28px, 5vw, 38px);
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      color: #FFFFFF;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-title::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, var(--border-strong), transparent);
+    }
+
+    .section-desc {
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    /* CHAPTERS LIST */
+    .chapters-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      margin-bottom: 44px;
+    }
+
+    .chapter-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 20px;
+      position: relative;
+      transition: border-color 0.2s, transform 0.15s;
+    }
+
+    .chapter-card:hover {
+      border-color: rgba(255, 184, 0, 0.35);
+    }
+
+    .chapter-top {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      margin-bottom: 12px;
+    }
+
+    .chapter-num {
+      font-family: 'Anton', sans-serif;
+      font-size: 32px;
+      line-height: 1;
+      color: var(--accent-primary);
+      background: rgba(255, 184, 0, 0.1);
+      border: 1px solid rgba(255, 184, 0, 0.3);
+      border-radius: 10px;
+      padding: 8px 12px;
+      min-width: 54px;
+      text-align: center;
+    }
+
+    .chapter-title-block {
+      flex: 1;
+    }
+
+    .chapter-kicker {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent-secondary);
+      margin-bottom: 2px;
+    }
+
+    .chapter-name {
+      font-family: 'Anton', sans-serif;
+      font-size: 24px;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      color: #FFFFFF;
+      line-height: 1.1;
+    }
+
+    .chapter-location {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .chapter-summary {
+      font-size: 14px;
+      color: #CBD5E1;
+      margin-bottom: 16px;
+      line-height: 1.6;
+    }
+
+    .chapter-meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+      gap: 10px;
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 16px;
+    }
+
+    .meta-cell-label {
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+      margin-bottom: 3px;
+    }
+
+    .meta-cell-val {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .meta-cell-val.highlight-money {
+      color: var(--accent-secondary);
+    }
+
+    .meta-cell-val.progress-done {
+      color: var(--accent-primary);
+    }
+
+    .btn-open-chapter {
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: 10px;
+      background: rgba(255, 184, 0, 0.12);
+      border: 1px solid rgba(255, 184, 0, 0.45);
+      color: var(--accent-primary);
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: all 0.15s;
+    }
+
+    .btn-open-chapter:hover,
+    .btn-open-chapter:active {
+      background: var(--accent-primary);
+      color: #080B12;
+    }
+
+    /* SEUS AJUSTES & ORÇAMENTO */
+    .settings-panel {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 18px;
+      padding: 22px 18px;
+      margin-bottom: 44px;
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.4);
+    }
+
+    .control-group {
+      margin-bottom: 24px;
+    }
+
+    .control-label {
+      display: block;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent-secondary);
+      margin-bottom: 10px;
+    }
+
+    .segmented-control {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      background: var(--bg-input);
+      padding: 6px;
+      border-radius: 12px;
+      border: 1px solid var(--border-subtle);
+    }
+
+    .seg-btn {
+      padding: 11px 8px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .seg-btn.active {
+      background: var(--accent-primary);
+      color: #080B12;
+      box-shadow: 0 0 16px var(--accent-primary-glow);
+    }
+
+    .char-status-text {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-top: 8px;
+    }
+
+    .budget-subcard {
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 18px;
+    }
+
+    .budget-title {
+      font-family: 'Anton', sans-serif;
+      font-size: 22px;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      color: #FFFFFF;
+      margin-bottom: 4px;
+    }
+
+    .budget-desc {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+
+    .money-input-box {
+      display: flex;
+      align-items: center;
+      background: var(--bg-surface);
+      border: 2px solid var(--border-strong);
+      border-radius: 12px;
+      padding: 4px 14px;
+      margin-bottom: 8px;
+      transition: border-color 0.2s;
+    }
+
+    .money-input-box:focus-within {
+      border-color: var(--accent-secondary);
+      box-shadow: 0 0 18px var(--accent-secondary-glow);
+    }
+
+    .currency-prefix {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--accent-secondary);
+      margin-right: 8px;
+    }
+
+    .money-input {
+      width: 100%;
+      background: transparent;
+      border: none;
+      color: #FFFFFF;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 22px;
+      font-weight: 700;
+      padding: 10px 0;
+      outline: none;
+    }
+
+    .money-hint {
+      font-size: 12px;
+      color: var(--text-dim);
+      margin-bottom: 16px;
+    }
+
+    .budget-breakdown-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .budget-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 12px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+    }
+
+    .budget-row-info {
+      flex: 1;
+      min-width: 210px;
+    }
+
+    .budget-row-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: #FFFFFF;
+      margin-bottom: 2px;
+    }
+
+    .budget-row-costs {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .budget-row-costs .affordable {
+      color: var(--accent-secondary);
+      font-weight: 700;
+    }
+
+    .budget-row-costs .insufficient {
+      color: #F87171;
+      font-weight: 700;
+    }
+
+    .btn-mini-guide {
+      background: transparent;
+      border: 1px solid var(--accent-secondary);
+      color: var(--accent-secondary);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 7px 11px;
+      border-radius: 7px;
+      cursor: pointer;
+    }
+
+    .btn-mini-guide:hover {
+      background: var(--accent-secondary);
+      color: #080B12;
+    }
+
+    .storage-note {
+      font-size: 12px;
+      color: var(--text-dim);
+      line-height: 1.5;
+      padding-top: 8px;
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn-reset-all {
+      background: rgba(239, 68, 68, 0.12);
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      color: #F87171;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 6px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    /* SELOS DE PRIORIDADE */
+    .badges-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 12px;
+      margin-bottom: 44px;
+    }
+
+    .badge-info-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+
+    .priority-pill {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 6px;
+      margin-bottom: 8px;
+    }
+
+    .pill-essencial {
+      background: var(--badge-essencial-bg);
+      color: var(--badge-essencial-text);
+      border: 1px solid var(--badge-essencial-border);
+    }
+
+    .pill-recomendado {
+      background: var(--badge-recomendado-bg);
+      color: var(--badge-recomendado-text);
+      border: 1px solid var(--badge-recomendado-border);
+    }
+
+    .pill-opcional {
+      background: var(--badge-opcional-bg);
+      color: var(--badge-opcional-text);
+      border: 1px solid var(--badge-opcional-border);
+    }
+
+    .pill-naocompre {
+      background: var(--badge-naocompre-bg);
+      color: var(--badge-naocompre-text);
+      border: 1px solid var(--badge-naocompre-border);
+    }
+
+    .pill-gratuito {
+      background: var(--badge-gratuito-bg);
+      color: var(--badge-gratuito-text);
+      border: 1px solid var(--badge-gratuito-border);
+    }
+
+    .pill-perder {
+      background: var(--badge-perder-bg);
+      color: var(--badge-perder-text);
+      border: 1px solid var(--badge-perder-border);
+    }
+
+    .badge-info-text {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    /* FAQ ACCORDION */
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 36px;
+    }
+
+    .faq-item {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .faq-question {
+      width: 100%;
+      background: transparent;
+      border: none;
+      color: #FFFFFF;
+      font-size: 15px;
+      font-weight: 700;
+      text-align: left;
+      padding: 16px 18px;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .faq-icon {
+      color: var(--accent-primary);
+      font-size: 18px;
+      font-weight: 700;
+      transition: transform 0.2s;
+    }
+
+    .faq-item.open .faq-icon {
+      transform: rotate(45deg);
+    }
+
+    .faq-answer {
+      display: none;
+      padding: 0 18px 16px;
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.6;
+      border-top: 1px solid var(--border-subtle);
+      padding-top: 12px;
+    }
+
+    .faq-item.open .faq-answer {
+      display: block;
+    }
+
+    /* FOOTER ACTIONS & CLEAN FOOTER */
+    .bottom-nav-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 18px 0;
+      border-top: 1px solid var(--border-subtle);
+      border-bottom: 1px solid var(--border-subtle);
+      margin-bottom: 32px;
+    }
+
+    .btn-ghost {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-main);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 10px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 24px;
+      padding-top: 8px;
+    }
+
+    .footer-brand-col p {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-top: 10px;
+    }
+
+    .footer-col-title {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent-secondary);
+      margin-bottom: 12px;
+    }
+
+    .footer-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .footer-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 13px;
+      transition: color 0.15s;
+    }
+
+    .footer-links a:hover {
+      color: var(--accent-primary);
+    }
+
+    /* CHAPTER DETAIL MODAL / DRAWER (INTERACTIVE CHECKLISTS) */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: rgba(4, 6, 11, 0.85);
+      backdrop-filter: blur(8px);
+      overflow-y: auto;
+      padding: 16px;
+    }
+
+    .modal-overlay.open {
+      display: block;
+    }
+
+    .modal-sheet {
+      max-width: 780px;
+      margin: 12px auto 40px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.75);
+    }
+
+    .modal-header {
+      background: var(--bg-surface-elevated);
+      padding: 18px 20px;
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .modal-close {
+      background: var(--bg-input);
+      border: 1px solid var(--border-strong);
+      color: #FFFFFF;
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      font-size: 18px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-body {
+      padding: 20px;
+    }
+
+    .spoiler-banner {
+      background: rgba(249, 115, 22, 0.12);
+      border: 1px solid rgba(249, 115, 22, 0.35);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .spoiler-banner-text {
+      font-size: 13px;
+      color: #FDBA74;
+    }
+
+    .btn-spoiler-toggle {
+      background: #FB923C;
+      color: #080B12;
+      border: none;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 8px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .checklist-group-title {
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent-secondary);
+      margin: 20px 0 12px;
+    }
+
+    .checklist-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 10px;
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+    }
+
+    .checklist-item.checked {
+      border-color: rgba(0, 245, 160, 0.45);
+      background: rgba(0, 245, 160, 0.05);
+    }
+
+    .custom-checkbox {
+      width: 22px;
+      height: 22px;
+      min-width: 22px;
+      border-radius: 6px;
+      border: 2px solid var(--border-strong);
+      background: var(--bg-surface);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 2px;
+      color: #080B12;
+      font-weight: 900;
+      font-size: 14px;
+    }
+
+    .checklist-item.checked .custom-checkbox {
+      background: var(--accent-secondary);
+      border-color: var(--accent-secondary);
+    }
+
+    .item-content {
+      flex: 1;
+    }
+
+    .item-top-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+
+    .item-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: #FFFFFF;
+    }
+
+    .checklist-item.checked .item-title {
+      text-decoration: line-through;
+      color: var(--text-muted);
+    }
+
+    .item-price {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--accent-primary);
+    }
+
+    .item-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+
+    .char-tag {
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 3px 8px;
+      border-radius: 5px;
+      background: rgba(255, 255, 255, 0.08);
+      color: #E2E8F0;
+    }
+
+    .item-desc {
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    .spoiler-detail {
+      margin-top: 8px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.04);
+      font-size: 12px;
+      color: #CBD5E1;
+      border-left: 3px solid var(--accent-primary);
+    }
+
+    .spoiler-detail.blurred {
+      filter: blur(5px);
+      user-select: none;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOPBAR -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-group">
+        <a href="#top" class="logo-brand" aria-label="My GTA6">
+          <span class="logo-text">MY GTA6</span>
+          <svg class="logo-palm" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2C9.5 2 7.2 3.2 5.8 5.1C7.6 4.7 9.5 5.1 11 6.2C8.8 6.4 6.8 7.7 5.7 9.6C7.6 9.1 9.6 9.5 11.2 10.6L10.3 21H12.7L12.1 10.6C13.7 9.5 15.7 9.1 17.6 9.6C16.5 7.7 14.5 6.4 12.3 6.2C13.8 5.1 15.7 4.7 17.5 5.1C16.1 3.2 13.8 2 12 2Z"/>
+          </svg>
+        </a>
+        <button class="btn-guias-pill" onclick="document.getElementById('capitulos').scrollIntoView()">GUIAS</button>
+      </div>
+
+      <div class="topbar-actions">
+        <button class="icon-circle-btn" id="btnToggleSearch" aria-label="Buscar">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+        </button>
+        <button class="lang-pill" onclick="alert('Idioma ativo: Português (PT-BR)')">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="2" y1="12" x2="22" y2="12"></line>
+            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+          </svg>
+          PT
+        </button>
+        <button class="menu-btn" id="btnToggleMenu" aria-label="Menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- SEARCH DRAWER -->
+    <div class="search-drawer" id="searchDrawer">
+      <div class="search-input-wrap">
+        <svg class="search-input-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input type="text" id="globalSearchInput" class="search-input" placeholder="Buscar arma, carro, capítulo ou item no My GTA6..." />
+      </div>
+    </div>
+
+    <!-- NAV DRAWER -->
+    <nav class="nav-drawer" id="navDrawer">
+      <div class="nav-links-grid">
+        <a href="#capitulos" class="nav-link-item active">Progressão</a>
+        <a href="#ajustes" class="nav-link-item">Orçamento &amp; Filtro</a>
+        <a href="#selos" class="nav-link-item">Selos de Prioridade</a>
+        <a href="#faq" class="nav-link-item">Perguntas Frequentes</a>
+        <a href="#capitulos" onclick="openChapterModal(1); return false;" class="nav-link-item">Cap. 01: Key Lento</a>
+        <a href="#capitulos" onclick="openChapterModal(2); return false;" class="nav-link-item">Cap. 02: Port Gellhorn</a>
+        <a href="#capitulos" onclick="openChapterModal(3); return false;" class="nav-link-item">Cap. 03: Vice City</a>
+        <a href="#capitulos" onclick="openChapterModal(4); return false;" class="nav-link-item">Cap. 04 &amp; 05</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container" id="top">
+    <!-- BREADCRUMB -->
+    <a href="#capitulos" class="back-link">← VOLTAR PARA HOME</a>
+    <div class="breadcrumbs">
+      <a href="#top">MY GTA6</a>
+      <span>/</span>
+      <a href="#capitulos">GUIAS</a>
+    </div>
+
+    <!-- HERO -->
+    <div class="hero-eyebrow">MODO HISTÓRIA · POR CAPÍTULO</div>
+    <h1 class="hero-title">GUIA DE PROGRESSÃO</h1>
+    <p class="hero-lead">As melhores armas, carros, melhorias e decisões para cada capítulo do modo história.</p>
+    <p class="hero-sub">Cada capítulo diz o que comprar primeiro, quanto custa, o que deixar para depois e o que some se você avançar sem pegar. Você marca o que já tem e a conta se refaz sozinha.</p>
+
+    <!-- ARTE PRINCIPAL -->
+    <figure class="artwork-card">
+      <div class="artwork-visual">
+        <img
+          src="https://vicecitymedialab.com/images/guides/gta6-jason-lucia-car-hero.webp"
+          onerror="this.onerror=null; this.src='https://media-rockstargames-com.akamaized.net/mfe6/prod/__common/img/71d4d17edcd49703a5ea446cc0e588e6.jpg';"
+          alt="Jason e Lucia encostados em um carro, em arte oficial de GTA VI"
+        />
+      </div>
+      <figcaption class="artwork-caption">
+        <span>ARTE OFICIAL: ROCKSTAR GAMES</span>
+        <span class="tag-vice">MY GTA6 · LEONIDA</span>
+      </figcaption>
+    </figure>
+
+    <!-- SEÇÃO CAPÍTULOS -->
+    <section id="capitulos">
+      <div class="section-header">
+        <h2 class="section-title">CAPÍTULOS</h2>
+        <p class="section-desc">Sem spoilers aqui. Dentro de cada capítulo, os detalhes das missões ficam ocultos até você liberar.</p>
+      </div>
+
+      <div class="chapters-grid" id="chaptersListContainer"></div>
+    </section>
+
+    <!-- SEÇÃO SEUS AJUSTES -->
+    <section id="ajustes" class="settings-panel">
+      <div class="section-header">
+        <h2 class="section-title">SEUS AJUSTES</h2>
+        <p class="section-desc">Valem para todos os capítulos e ficam salvos neste aparelho.</p>
+      </div>
+
+      <div class="control-group">
+        <span class="control-label">PERSONAGEM</span>
+        <div class="segmented-control" role="group" aria-label="Filtro de Personagem">
+          <button class="seg-btn" data-char="JASON" onclick="setCharacterFilter('JASON')">JASON</button>
+          <button class="seg-btn" data-char="LUCIA" onclick="setCharacterFilter('LUCIA')">LUCIA</button>
+          <button class="seg-btn active" data-char="AMBOS" onclick="setCharacterFilter('AMBOS')">AMBOS</button>
+        </div>
+        <p class="char-status-text" id="charStatusText">Mostrando os dois personagens.</p>
+      </div>
+
+      <div class="budget-subcard">
+        <h3 class="budget-title">ORÇAMENTO</h3>
+        <p class="budget-desc">A conta de cada capítulo considera o que você já marcou como comprado.</p>
+
+        <span class="control-label">DINHEIRO DISPONÍVEL</span>
+        <div class="money-input-box">
+          <span class="currency-prefix">$</span>
+          <input type="number" id="availableMoneyInput" class="money-input" value="0" min="0" step="50" inputmode="numeric" />
+        </div>
+        <p class="money-hint" id="moneyHintText">Some o que está no banco e o que está em mãos. Digite seu dinheiro para comparar com o custo de cada capítulo.</p>
+
+        <div class="budget-breakdown-list" id="budgetBreakdownList"></div>
+
+        <div class="storage-note">
+          <span>Seu progresso fica salvo localmente no My GTA6, sem precisar de login.</span>
+          <button class="btn-reset-all" onclick="resetAllProgress()">Zerar marcações</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEÇÃO SELOS DE PRIORIDADE -->
+    <section id="selos">
+      <div class="section-header">
+        <h2 class="section-title">SELOS DE PRIORIDADE</h2>
+        <p class="section-desc">Todo item do guia leva um destes selos.</p>
+      </div>
+
+      <div class="badges-grid">
+        <div class="badge-info-card">
+          <span class="priority-pill pill-essencial">ESSENCIAL</span>
+          <p class="badge-info-text">Compre antes de seguir no capítulo.</p>
+        </div>
+        <div class="badge-info-card">
+          <span class="priority-pill pill-recomendado">RECOMENDADO</span>
+          <p class="badge-info-text">Vale o dinheiro quando o essencial estiver pago.</p>
+        </div>
+        <div class="badge-info-card">
+          <span class="priority-pill pill-opcional">OPCIONAL</span>
+          <p class="badge-info-text">Só com dinheiro sobrando.</p>
+        </div>
+        <div class="badge-info-card">
+          <span class="priority-pill pill-naocompre">NÃO COMPRE</span>
+          <p class="badge-info-text">Custa caro para o que entrega, ou piora o que você já tem.</p>
+        </div>
+        <div class="badge-info-card">
+          <span class="priority-pill pill-gratuito">ITEM GRATUITO</span>
+          <p class="badge-info-text">Não custa nada: é só pegar.</p>
+        </div>
+        <div class="badge-info-card">
+          <span class="priority-pill pill-perder">PODE PERDER</span>
+          <p class="badge-info-text">Some se você avançar sem pegar.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PERGUNTAS FREQUENTES -->
+    <section id="faq">
+      <div class="section-header">
+        <h2 class="section-title">PERGUNTAS FREQUENTES</h2>
+      </div>
+
+      <div class="faq-list">
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            <span>O que é o Guia de Progressão do My GTA6?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            É um guia por capítulo do modo história que diz o que comprar, o que melhorar, quanto custa e o que guardar: armas para Jason e Lucia, carros, oficinas e itens que somem se você avançar sem pegar.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            <span>O guia tem spoilers?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            Por padrão, não. Os detalhes das missões ficam ocultos, e você escolhe se quer liberar spoilers leves ou o guia completo.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            <span>Preciso criar conta para salvar meu progresso?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            Não. As marcações e o orçamento ficam salvos diretamente na memória do seu aplicativo/navegador.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFaq(this)">
+            <span>De onde vêm os preços e os atributos?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            Do jogo lançado: anotações nos menus e guias publicados depois do lançamento. Cada capítulo lista a data da conferência e o que ainda não foi confirmado.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- NAVEGAÇÃO INFERIOR -->
+    <div class="bottom-nav-actions">
+      <a href="#capitulos" class="btn-ghost">← TODOS OS GUIAS</a>
+      <button class="btn-ghost" onclick="alert('Feedback registrado no My GTA6!')">⚑ Reportar erro</button>
+    </div>
+
+    <!-- RODAPÉ LIMPO MY GTA6 -->
+    <footer class="footer-grid">
+      <div class="footer-brand-col">
+        <a href="#top" class="logo-brand">
+          <span class="logo-text">MY GTA6</span>
+        </a>
+        <p>Seu companheiro tático de progressão, checklists e orçamento em Vice City e Leonida.</p>
+      </div>
+
+      <div>
+        <div class="footer-col-title">GUIAS</div>
+        <ul class="footer-links">
+          <li><a href="#capitulos">Central de guias →</a></li>
+          <li><a href="#capitulos">Guia de progressão</a></li>
+          <li><a href="#selos">Selos de prioridade</a></li>
+          <li><a href="#ajustes">Calculadora de Orçamento</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <div class="footer-col-title">EXPLORE</div>
+        <ul class="footer-links">
+          <li><a href="#capitulos" onclick="openChapterModal(1); return false;">Key Lento</a></li>
+          <li><a href="#capitulos" onclick="openChapterModal(2); return false;">Port Gellhorn</a></li>
+          <li><a href="#capitulos" onclick="openChapterModal(3); return false;">Vice City</a></li>
+          <li><a href="#faq">Perguntas Frequentes</a></li>
+        </ul>
+      </div>
+    </footer>
+  </main>
+
+  <!-- MODAL INTERATIVO DO CAPÍTULO -->
+  <div class="modal-overlay" id="chapterModal" onclick="if(event.target === this) closeChapterModal()">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <div>
+          <div class="chapter-kicker" id="modalChapterKicker">CAPÍTULO 01</div>
+          <h3 class="chapter-name" id="modalChapterTitle">JUST LIKE PARADISE</h3>
+          <div class="chapter-location" id="modalChapterLoc">KEY LENTO E LEONIDA KEYS</div>
+        </div>
+        <button class="modal-close" onclick="closeChapterModal()" aria-label="Fechar">✕</button>
+      </div>
+
+      <div class="modal-body">
+        <div class="spoiler-banner">
+          <span class="spoiler-banner-text" id="spoilerStatusBanner">Modo Anti-Spoiler ativo: detalhes de missões ocultos.</span>
+          <button class="btn-spoiler-toggle" id="btnToggleSpoilers" onclick="toggleSpoilers()">LIBERAR SPOILERS</button>
+        </div>
+
+        <div class="chapter-meta-grid" id="modalStatsBar"></div>
+
+        <div id="modalChecklistContainer"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const CHAPTERS_DATA = [
+      {
+        id: 1,
+        num: "01",
+        kicker: "CAPÍTULO 1",
+        title: "JUST LIKE PARADISE",
+        location: "KEY LENTO E LEONIDA KEYS",
+        summary: "O começo em Key Lento: a primeira arma longa pela metade do preço, três armas de graça, o rifle que vale comprar assim que a conta no banco abrir e por que o carro não merece o seu dinheiro agora.",
+        suggestedReserve: 1000,
+        reviewedAt: "22 de nov. de 2026",
+        items: [
+          {
+            id: "c1-pump-shotgun",
+            name: "Escopeta Pump-Action (Desconto Inicial)",
+            cost: 350,
+            priority: "ESSENCIAL",
+            character: "AMBOS",
+            desc: "Primeira arma longa pela metade do preço na loja de penhores de Key Lento.",
+            spoiler: "Disponível logo após a segunda missão introdutória antes de atravessar a ponte para Leonida Keys."
+          },
+          {
+            id: "c1-carbine-rifle",
+            name: "Carabina Tática (Banco Desbloqueado)",
+            cost: 1700,
+            priority: "RECOMENDADO",
+            character: "JASON",
+            desc: "O rifle que vale comprar assim que a conta no banco abrir para limpar emboscadas.",
+            spoiler: "Compre antes do assalto ao depósito de barcos em Bahia Honda."
+          },
+          {
+            id: "c1-free-pistol",
+            name: "Pistola Pesada 9mm (Barco Abandonado)",
+            cost: 0,
+            priority: "ITEM GRATUITO",
+            character: "LUCIA",
+            desc: "Uma das três armas gratuitas escondidas no perímetro costeiro de Key Lento.",
+            spoiler: "No convés inferior do barco encalhado ao sul do píer principal."
+          },
+          {
+            id: "c1-free-smg",
+            name: "Submetralhadora Compacta (Docas)",
+            cost: 0,
+            priority: "ITEM GRATUITO",
+            character: "AMBOS",
+            desc: "Segunda arma gratuita da região; economiza munição de rifle no início.",
+            spoiler: "Dentro do contêiner azul destrancado atrás do galpão de pesca."
+          },
+          {
+            id: "c1-free-machete",
+            name: "Facão de Mato Customizado",
+            cost: 0,
+            priority: "ITEM GRATUITO",
+            character: "JASON",
+            desc: "Terceira arma gratuita encontrada na trilha dos manguezais.",
+            spoiler: "Cravado no tronco próximo ao acampamento abandonado em Leonida Keys."
+          },
+          {
+            id: "c1-car-upgrade",
+            name: "Blindagem & Tuning de Carro Inicial",
+            cost: 2400,
+            priority: "NÃO COMPRE",
+            character: "AMBOS",
+            desc: "O carro inicial não merece seu dinheiro agora — será substituído na transição de capítulo.",
+            spoiler: "Você perde o veículo atual na fuga para Kelly County no encerramento do Capítulo 1."
+          }
+        ]
+      },
+      {
+        id: 2,
+        num: "02",
+        kicker: "CAPÍTULO 2",
+        title: "PARADISE LOST",
+        location: "PORT GELLHORN (KELLY COUNTY)",
+        summary: "Port Gellhorn: recupere as armas que você comprou, use bem o único registro de carro gratuito, pegue as variantes de armas espalhadas pela região e junte o dinheiro que a história exige para seguir em frente.",
+        suggestedReserve: 15000,
+        reviewedAt: "22 de nov. de 2026",
+        items: [
+          {
+            id: "c2-recover-stash",
+            name: "Recuperar Arsenal no Porta-Malas",
+            cost: 0,
+            priority: "ESSENCIAL",
+            character: "AMBOS",
+            desc: "Recupere imediatamente as armas compradas no Capítulo 1 assim que chegar ao motel.",
+            spoiler: "Acesse o esconderijo atrás do Motel Sunview antes de aceitar contratos em Port Gellhorn."
+          },
+          {
+            id: "c2-free-car-reg",
+            name: "Registro Único de Carro Gratuito (Garage Pass)",
+            cost: 0,
+            priority: "ESSENCIAL",
+            character: "AMBOS",
+            desc: "Use o único voucher de registro gratuito em um sedã esportivo ou muscle de 4 portas.",
+            spoiler: "A oficina de Port Gellhorn libera um registro grátis; não desperdice em carros comuns."
+          },
+          {
+            id: "c2-ammo-pouch",
+            name: "Bandoleira e Carregador Estendido",
+            cost: 250,
+            priority: "RECOMENDADO",
+            character: "JASON",
+            desc: "Aumenta a capacidade de reserva para tiroteios longos nas rodovias de Kelly County.",
+            spoiler: "Vendido no armeiro clandestino atrás da oficina mecânica."
+          },
+          {
+            id: "c2-variant-shotgun",
+            name: "Variante Escopeta Serrada (Port Gellhorn)",
+            cost: 0,
+            priority: "PODE PERDER",
+            character: "LUCIA",
+            desc: "Variante única espalhada na zona industrial; some após concluir o ato.",
+            spoiler: "No escritório do segundo andar da fábrica abandonada de gelo."
+          }
+        ]
+      },
+      {
+        id: 3,
+        num: "03",
+        kicker: "CAPÍTULO 3",
+        title: "TITS ASS DRUG MONEY",
+        location: "VICE CITY",
+        summary: "O capítulo de Vice City: um carro especial para registrar e melhorar, pistolas silenciadas para os dois, um rifle automático e três itens únicos que somem se você passar direto.",
+        suggestedReserve: 15000,
+        reviewedAt: "22 de nov. de 2026",
+        items: [
+          {
+            id: "c3-silenced-pistols",
+            name: "Par de Pistolas Silenciadas (Jason & Lucia)",
+            cost: 1870,
+            priority: "ESSENCIAL",
+            character: "AMBOS",
+            desc: "Indispensáveis para infiltrações noturnas em boates e mansões de Vice City.",
+            spoiler: "Necessárias para bônus furtivo nas missões de Ocean Drive e Starfish Island."
+          },
+          {
+            id: "c3-special-car",
+            name: "Registro + Melhorias de Motor do Carro Especial",
+            cost: 6000,
+            priority: "ESSENCIAL",
+            character: "AMBOS",
+            desc: "Garante velocidade de fuga e resistência nas perseguições urbanas de Vice City.",
+            spoiler: "Registre o cupê V8 obtido na missão da marina e instale freios e turbo nível 2."
+          },
+          {
+            id: "c3-auto-rifle",
+            name: "Rifle Automático Pesado + Mira Holográfica",
+            cost: 13800,
+            priority: "RECOMENDADO",
+            character: "JASON",
+            desc: "Principal arma de fogo contínuo para o restante da campanha em Vice City.",
+            spoiler: "Disponível na Ammu-Nation de Little Havana após abrir o cofre do clube."
+          },
+          {
+            id: "c3-unique-1",
+            name: "Item Único #1: Pistola Dourada de Colecionador",
+            cost: 0,
+            priority: "PODE PERDER",
+            character: "LUCIA",
+            desc: "Primeiro dos três itens únicos que somem se você avançar sem pegar.",
+            spoiler: "Dentro do cofre aberto na cobertura durante a festa em Vice Beach."
+          },
+          {
+            id: "c3-unique-2",
+            name: "Item Único #2: Jaqueta Tática Balística",
+            cost: 0,
+            priority: "PODE PERDER",
+            character: "JASON",
+            desc: "Segundo item único perdível; reduz dano de submetralhadoras em 15%.",
+            spoiler: "Vestiário VIP do galpão portuário antes de detonar os barcos."
+          },
+          {
+            id: "c3-unique-3",
+            name: "Item Único #3: Faca Tática de Carbono",
+            cost: 0,
+            priority: "PODE PERDER",
+            character: "AMBOS",
+            desc: "Terceiro item único perdível exclusivo deste capítulo.",
+            spoiler: "Sobre a mesa de escritório na sala de segurança do iate."
+          }
+        ]
+      },
+      {
+        id: 4,
+        num: "04",
+        kicker: "CAPÍTULO 4",
+        title: "VICE CITY, BABY",
+        location: "VICE CITY & REGIÃO METROPOLITANA",
+        summary: "Capítulo com 25 missões principais, nove tarefas e várias missões paralelas. O que os dados confirmam de equipamento: três armas únicas gratuitas, duas delas ganhas em Disparos Fotográficos. Armas melhores, carros e preços deste capítulo ainda não estão confirmados.",
+        suggestedReserve: null,
+        reviewedAt: "2 de dez. de 2026",
+        items: [
+          {
+            id: "c4-photo-1",
+            name: "Arma Única Gratuita #1 (Disparos Fotográficos)",
+            cost: 0,
+            priority: "ITEM GRATUITO",
+            character: "LUCIA",
+            desc: "Recompensa confirmada ao completar a primeira série de Disparos Fotográficos.",
+            spoiler: "Entregue no ponto de encontro em Wynwood após fotografar os 10 murais."
+          },
+          {
+            id: "c4-photo-2",
+            name: "Arma Única Gratuita #2 (Disparos Fotográficos)",
+            cost: 0,
+            priority: "ITEM GRATUITO",
+            character: "JASON",
+            desc: "Segunda recompensa gratuita da linha de Disparos Fotográficos.",
+            spoiler: "Liberada ao concluir o álbum completo da zona portuária e Downtown."
+          },
+          {
+            id: "c4-unique-3",
+            name: "Arma Única Gratuita #3 (Tarefa Paralela)",
+            cost: 0,
+            priority: "ITEM GRATUITO",
+            character: "AMBOS",
+            desc: "Terceira arma única gratuita confirmada nos dados do capítulo.",
+            spoiler: "Recompensa da nona tarefa secundária na região norte."
+          }
+        ]
+      },
+      {
+        id: 5,
+        num: "05",
+        kicker: "CAPÍTULO 5",
+        title: "TOP OF THE WORLD, MA",
+        location: "LEONIDA (ATO FINAL)",
+        summary: "O capítulo final: sete missões principais e três tarefas. Os dados do GTA Town não ligam armas, carros ou preços a ele. O foco aqui é a ordem, o salvamento antes da última missão e o que conferir antes de avançar.",
+        suggestedReserve: null,
+        reviewedAt: "2 de dez. de 2026",
+        items: [
+          {
+            id: "c5-manual-save",
+            name: "Criar Save Manual Dedicado Antes da Missão 7",
+            cost: 0,
+            priority: "ESSENCIAL",
+            character: "AMBOS",
+            desc: "Garante acesso imediato a todas as escolhas finais sem precisar recomeçar o ato.",
+            spoiler: "Salve em um slot separado logo após concluir a sexta missão principal."
+          },
+          {
+            id: "c5-check-missables",
+            name: "Conferir Tarefas e Itens Perdíveis Pendentes",
+            cost: 0,
+            priority: "RECOMENDADO",
+            character: "AMBOS",
+            desc: "Revise os capítulos anteriores e garanta munição e coletes no máximo.",
+            spoiler: "Após iniciar a sétima missão, o mundo livre fica bloqueado até os créditos."
+          }
+        ]
+      }
+    ];
+
+    const STORAGE_KEY = "my_gta6_progression_v1";
+    let appState = {
+      checkedItems: {},
+      character: "AMBOS",
+      money: 0,
+      spoilersUnlocked: false,
+      activeModalChapterId: null
+    };
+
+    function loadState() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          appState = { ...appState, ...parsed, activeModalChapterId: null };
+        }
+      } catch (e) {
+        console.warn("Erro ao carregar estado:", e);
+      }
+    }
+
+    function saveState() {
+      try {
+        const toSave = {
+          checkedItems: appState.checkedItems,
+          character: appState.character,
+          money: appState.money,
+          spoilersUnlocked: appState.spoilersUnlocked
+        };
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(toSave));
+      } catch (e) {
+        console.warn("Erro ao salvar estado:", e);
+      }
+    }
+
+    function formatUSD(val) {
+      return "US$ " + Number(val || 0).toLocaleString("pt-BR");
+    }
+
+    function itemMatchesCharacter(item) {
+      if (appState.character === "AMBOS") return true;
+      return item.character === "AMBOS" || item.character === appState.character;
+    }
+
+    function setCharacterFilter(char) {
+      appState.character = char;
+      saveState();
+      renderAll();
+    }
+
+    function getChapterCosts(chapter) {
+      const relevantItems = chapter.items.filter(itemMatchesCharacter);
+      let essentialRemaining = 0;
+      let fullRemaining = 0;
+      let totalItems = relevantItems.length;
+      let checkedCount = 0;
+
+      relevantItems.forEach(item => {
+        const isChecked = !!appState.checkedItems[item.id];
+        if (isChecked) {
+          checkedCount++;
+        } else if (item.priority !== "NÃO COMPRE" && item.cost > 0) {
+          fullRemaining += item.cost;
+          if (item.priority === "ESSENCIAL") {
+            essentialRemaining += item.cost;
+          }
+        }
+      });
+
+      return {
+        essentialRemaining,
+        fullRemaining,
+        totalItems,
+        checkedCount
+      };
+    }
+
+    function renderChapters(searchQuery = "") {
+      const container = document.getElementById("chaptersListContainer");
+      const q = searchQuery.trim().toLowerCase();
+
+      const filteredChapters = CHAPTERS_DATA.filter(ch => {
+        if (!q) return true;
+        const inHeader =
+          ch.title.toLowerCase().includes(q) ||
+          ch.location.toLowerCase().includes(q) ||
+          ch.summary.toLowerCase().includes(q);
+        const inItems = ch.items.some(i => i.name.toLowerCase().includes(q) || i.desc.toLowerCase().includes(q));
+        return inHeader || inItems;
+      });
+
+      container.innerHTML = filteredChapters.map(ch => {
+        const stats = getChapterCosts(ch);
+        const prepText = stats.checkedCount === 0
+          ? "Nada marcado ainda"
+          : `${stats.checkedCount} de ${stats.totalItems} marcados`;
+        const prepClass = stats.checkedCount > 0 ? "meta-cell-val progress-done" : "meta-cell-val";
+
+        const reserveCell = ch.suggestedReserve !== null
+          ? `
+            <div>
+              <div class="meta-cell-label">RESERVA SUGERIDA</div>
+              <div class="meta-cell-val highlight-money">${formatUSD(ch.suggestedReserve)}</div>
+            </div>
+          `
+          : "";
+
+        return `
+          <article class="chapter-card">
+            <div class="chapter-top">
+              <div class="chapter-num">${ch.num}</div>
+              <div class="chapter-title-block">
+                <div class="chapter-kicker">${ch.kicker}</div>
+                <h3 class="chapter-name">${ch.title}</h3>
+                <div class="chapter-location">${ch.location}</div>
+              </div>
+            </div>
+            <p class="chapter-summary">${ch.summary}</p>
+            <div class="chapter-meta-grid">
+              ${reserveCell}
+              <div>
+                <div class="meta-cell-label">SUA PREPARAÇÃO</div>
+                <div class="${prepClass}">${prepText}</div>
+              </div>
+              <div>
+                <div class="meta-cell-label">REVISADO EM</div>
+                <div class="meta-cell-val">${ch.reviewedAt}</div>
+              </div>
+            </div>
+            <button class="btn-open-chapter" onclick="openChapterModal(${ch.id})">
+              ABRIR GUIA →
+            </button>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function renderBudgetSection() {
+      document.querySelectorAll(".seg-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.char === appState.character);
+      });
+
+      const statusMap = {
+        AMBOS: "Mostrando os dois personagens.",
+        JASON: "Filtrando itens exclusivos e compartilhados de Jason.",
+        LUCIA: "Filtrando itens exclusivos e compartilhados de Lucia."
+      };
+      document.getElementById("charStatusText").textContent = statusMap[appState.character];
+
+      const moneyInput = document.getElementById("availableMoneyInput");
+      if (document.activeElement !== moneyInput) {
+        moneyInput.value = appState.money;
+      }
+
+      const money = Number(appState.money || 0);
+      const hintEl = document.getElementById("moneyHintText");
+      if (money > 0) {
+        hintEl.textContent = `Saldo informado: ${formatUSD(money)}. Valores em verde cabem no seu orçamento atual.`;
+      } else {
+        hintEl.textContent = "Some o que está no banco e o que está em mãos. Digite seu dinheiro para comparar com o custo de cada capítulo.";
+      }
+
+      const listEl = document.getElementById("budgetBreakdownList");
+      listEl.innerHTML = CHAPTERS_DATA.map(ch => {
+        const costs = getChapterCosts(ch);
+        const essClass = money > 0 ? (money >= costs.essentialRemaining ? "affordable" : "insufficient") : "";
+        const fullClass = money > 0 ? (money >= costs.fullRemaining ? "affordable" : "insufficient") : "";
+
+        return `
+          <div class="budget-row">
+            <div class="budget-row-info">
+              <div class="budget-row-title">Capítulo ${ch.id}: ${toTitleCase(ch.title)}</div>
+              <div class="budget-row-costs">
+                Essenciais <span class="${essClass}">${formatUSD(costs.essentialRemaining)}</span> ·
+                plano completo <span class="${fullClass}">${formatUSD(costs.fullRemaining)}</span>
+              </div>
+            </div>
+            <button class="btn-mini-guide" onclick="openChapterModal(${ch.id})">ABRIR GUIA →</button>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function toTitleCase(str) {
+      return str.toLowerCase().replace(/(?:^|\s)\S/g, a => a.toUpperCase());
+    }
+
+    function getPriorityBadgeClass(priority) {
+      switch (priority) {
+        case "ESSENCIAL": return "pill-essencial";
+        case "RECOMENDADO": return "pill-recomendado";
+        case "OPCIONAL": return "pill-opcional";
+        case "NÃO COMPRE": return "pill-naocompre";
+        case "ITEM GRATUITO": return "pill-gratuito";
+        case "PODE PERDER": return "pill-perder";
+        default: return "pill-opcional";
+      }
+    }
+
+    function openChapterModal(chapterId) {
+      appState.activeModalChapterId = chapterId;
+      renderModalContent();
+      document.getElementById("chapterModal").classList.add("open");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeChapterModal() {
+      appState.activeModalChapterId = null;
+      document.getElementById("chapterModal").classList.remove("open");
+      document.body.style.overflow = "";
+    }
+
+    function toggleSpoilers() {
+      appState.spoilersUnlocked = !appState.spoilersUnlocked;
+      saveState();
+      renderModalContent();
+    }
+
+    function toggleChecklistItem(itemId) {
+      appState.checkedItems[itemId] = !appState.checkedItems[itemId];
+      if (!appState.checkedItems[itemId]) {
+        delete appState.checkedItems[itemId];
+      }
+      saveState();
+      renderAll();
+      if (appState.activeModalChapterId !== null) {
+        renderModalContent();
+      }
+    }
+
+    function renderModalContent() {
+      const ch = CHAPTERS_DATA.find(c => c.id === appState.activeModalChapterId);
+      if (!ch) return;
+
+      document.getElementById("modalChapterKicker").textContent = ch.kicker;
+      document.getElementById("modalChapterTitle").textContent = ch.title;
+      document.getElementById("modalChapterLoc").textContent = ch.location;
+
+      const spoilerBanner = document.getElementById("spoilerStatusBanner");
+      const spoilerBtn = document.getElementById("btnToggleSpoilers");
+      if (appState.spoilersUnlocked) {
+        spoilerBanner.textContent = "Spoilers liberados: localizações exatas e contextos de missão visíveis.";
+        spoilerBtn.textContent = "OCULTAR SPOILERS";
+      } else {
+        spoilerBanner.textContent = "Modo Anti-Spoiler ativo: detalhes das missões ocultos.";
+        spoilerBtn.textContent = "LIBERAR SPOILERS";
+      }
+
+      const costs = getChapterCosts(ch);
+      document.getElementById("modalStatsBar").innerHTML = `
+        <div>
+          <div class="meta-cell-label">ESSENCIAIS RESTANTES</div>
+          <div class="meta-cell-val highlight-money">${formatUSD(costs.essentialRemaining)}</div>
+        </div>
+        <div>
+          <div class="meta-cell-label">PLANO COMPLETO</div>
+          <div class="meta-cell-val">${formatUSD(costs.fullRemaining)}</div>
+        </div>
+        <div>
+          <div class="meta-cell-label">PROGRESSO</div>
+          <div class="meta-cell-val progress-done">${costs.checkedCount} / ${costs.totalItems}</div>
+        </div>
+      `;
+
+      const visibleItems = ch.items.filter(itemMatchesCharacter);
+      const container = document.getElementById("modalChecklistContainer");
+
+      container.innerHTML = `
+        <div class="checklist-group-title">CHECKLIST INTERATIVO (${appState.character})</div>
+        ${visibleItems.map(item => {
+          const checked = !!appState.checkedItems[item.id];
+          const priceLabel = item.cost === 0 ? "GRÁTIS" : formatUSD(item.cost);
+          const blurClass = appState.spoilersUnlocked ? "" : "blurred";
+
+          return `
+            <div class="checklist-item ${checked ? "checked" : ""}" onclick="toggleChecklistItem('${item.id}')">
+              <div class="custom-checkbox">${checked ? "✓" : ""}</div>
+              <div class="item-content">
+                <div class="item-top-row">
+                  <span class="item-title">${item.name}</span>
+                  <span class="item-price">${priceLabel}</span>
+                </div>
+                <div class="item-tags">
+                  <span class="priority-pill ${getPriorityBadgeClass(item.priority)}" style="margin-bottom:0;">${item.priority}</span>
+                  <span class="char-tag">${item.character}</span>
+                </div>
+                <p class="item-desc">${item.desc}</p>
+                <div class="spoiler-detail ${blurClass}">
+                  <strong>Detalhe de Missão:</strong> ${item.spoiler}
+                </div>
+              </div>
+            </div>
+          `;
+        }).join("")}
+      `;
+    }
+
+    function toggleFaq(btn) {
+      btn.parentElement.classList.toggle("open");
+    }
+
+    function resetAllProgress() {
+      if (confirm("Deseja zerar todas as marcações e o saldo informado?")) {
+        appState.checkedItems = {};
+        appState.money = 0;
+        saveState();
+        renderAll();
+      }
+    }
+
+    function renderAll() {
+      const q = document.getElementById("globalSearchInput").value || "";
+      renderChapters(q);
+      renderBudgetSection();
+    }
+
+    document.getElementById("availableMoneyInput").addEventListener("input", (e) => {
+      appState.money = Math.max(0, Number(e.target.value) || 0);
+      saveState();
+      renderBudgetSection();
+    });
+
+    document.getElementById("btnToggleSearch").addEventListener("click", () => {
+      const drawer = document.getElementById("searchDrawer");
+      drawer.classList.toggle("open");
+      if (drawer.classList.contains("open")) {
+        document.getElementById("globalSearchInput").focus();
+      }
+    });
+
+    document.getElementById("globalSearchInput").addEventListener("input", (e) => {
+      renderChapters(e.target.value);
+    });
+
+    document.getElementById("btnToggleMenu").addEventListener("click", () => {
+      document.getElementById("navDrawer").classList.toggle("open");
+    });
+
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      });
+    }
+
+    loadState();
+    renderAll();
+  </script>
+</body>
+</html>

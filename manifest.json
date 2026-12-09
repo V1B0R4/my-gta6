@@ -1,0 +1,18 @@
+{
+  "name": "My GTA6",
+  "short_name": "My GTA6",
+  "description": "My GTA6 — Guia de Progressão, armas, carros, melhorias e orçamento por capítulo.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#080B12",
+  "theme_color": "#080B12",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

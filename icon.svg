@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="110" fill="#080B12"/>
+  <rect x="24" y="24" width="464" height="464" rx="92" fill="none" stroke="#FFB800" stroke-width="14"/>
+  <text x="50%" y="48%" dominant-baseline="middle" text-anchor="middle" fill="#FFB800" font-family="Arial, sans-serif" font-weight="900" font-size="76" letter-spacing="8">MY</text>
+  <text x="50%" y="68%" dominant-baseline="middle" text-anchor="middle" fill="#FFFFFF" font-family="Impact, Arial Black, sans-serif" font-style="italic" font-size="146" letter-spacing="4">GTA6</text>
+</svg>
