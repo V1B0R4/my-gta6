@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="My GTA6" />
-  <title>My GTA6 — Guia de Progressão, Armas, Carros e Melhorias</title>
+  <title>My GTA6 — Passo a Passo da História, Armas, Carros e Grana</title>
   <link rel="manifest" href="manifest.json" />
   <link rel="apple-touch-icon" href="icon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -22,7 +22,7 @@
       --border-subtle: rgba(255, 255, 255, 0.08);
       --border-strong: rgba(255, 255, 255, 0.16);
 
-      /* PALETA SECUNDÁRIA RENOVADA: Âmbar/Dourado Elétrico + Verde Esmeralda Neon */
+      /* PALETA SECUNDÁRIA: Âmbar/Dourado Elétrico + Verde Esmeralda Neon */
       --accent-primary: #FFB800;
       --accent-primary-glow: rgba(255, 184, 0, 0.25);
       --accent-primary-dark: #CC9200;
@@ -89,11 +89,11 @@
       position: sticky;
       top: 0;
       z-index: 100;
-      background: rgba(8, 11, 18, 0.88);
+      background: rgba(8, 11, 18, 0.92);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--border-subtle);
-      padding: 12px 16px;
+      padding: 10px 16px 0;
     }
 
     .topbar-inner {
@@ -103,6 +103,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
+      padding-bottom: 10px;
     }
 
     .brand-group {
@@ -237,6 +238,87 @@
       transform: scale(0.96);
     }
 
+    /* HUD STICKY BAR (SALDO + FILTRO DE PERSONAGEM NO TOPO) */
+    .hud-sticky-bar {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 8px 0 10px;
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .hud-char-pills {
+      display: inline-flex;
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      padding: 3px;
+      gap: 3px;
+    }
+
+    .hud-char-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 5px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .hud-char-btn.active {
+      background: var(--accent-primary);
+      color: #080B12;
+    }
+
+    .hud-cash-box {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--bg-input);
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      padding: 4px 10px;
+    }
+
+    .hud-cash-box:focus-within {
+      border-color: var(--accent-secondary);
+    }
+
+    .hud-cash-label {
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .hud-cash-prefix {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--accent-secondary);
+    }
+
+    .hud-cash-input {
+      width: 96px;
+      background: transparent;
+      border: none;
+      color: #FFFFFF;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 14px;
+      font-weight: 700;
+      outline: none;
+    }
+
     @media (max-width: 440px) {
       .btn-guias-pill {
         padding: 7px 9px;
@@ -252,6 +334,9 @@
       }
       .logo-text {
         font-size: 21px;
+      }
+      .hud-cash-input {
+        width: 78px;
       }
     }
 
@@ -272,7 +357,7 @@
     .search-drawer {
       display: none;
       max-width: 1120px;
-      margin: 10px auto 0;
+      margin: 0 auto 10px;
     }
 
     .search-drawer.open {
@@ -307,7 +392,7 @@
     .nav-drawer {
       display: none;
       max-width: 1120px;
-      margin: 12px auto 0;
+      margin: 0 auto 12px;
       background: var(--bg-surface);
       border: 1px solid var(--border-strong);
       border-radius: 12px;
@@ -350,24 +435,6 @@
     }
 
     /* BREADCRUMBS */
-    .back-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      color: var(--text-muted);
-      text-decoration: none;
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      margin-bottom: 18px;
-      transition: color 0.15s;
-    }
-
-    .back-link:hover {
-      color: var(--accent-secondary);
-    }
-
     .breadcrumbs {
       display: flex;
       align-items: center;
@@ -906,13 +973,35 @@
       font-size: 12px;
       color: var(--text-dim);
       line-height: 1.5;
-      padding-top: 8px;
+      padding-top: 12px;
       border-top: 1px solid var(--border-subtle);
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
       gap: 10px;
+    }
+
+    .backup-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .btn-backup {
+      background: var(--bg-surface-elevated);
+      border: 1px solid var(--border-strong);
+      color: var(--text-main);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 6px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .btn-backup:hover {
+      border-color: var(--accent-secondary);
+      color: var(--accent-secondary);
     }
 
     .btn-reset-all {
@@ -1079,17 +1168,16 @@
       gap: 6px;
     }
 
+    .btn-ghost:hover {
+      border-color: var(--accent-primary);
+      color: var(--accent-primary);
+    }
+
     .footer-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
       gap: 24px;
       padding-top: 8px;
-    }
-
-    .footer-brand-col p {
-      font-size: 13px;
-      color: var(--text-muted);
-      margin-top: 10px;
     }
 
     .footer-col-title {
@@ -1179,6 +1267,47 @@
 
     .modal-body {
       padding: 20px;
+    }
+
+    /* MODAL HUD CONTROLS + PRIORITY FILTER PILLS */
+    .modal-hud-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 14px;
+    }
+
+    .priority-filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 16px;
+    }
+
+    .prio-filter-pill {
+      background: var(--bg-input);
+      border: 1px solid var(--border-strong);
+      color: var(--text-muted);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 6px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .prio-filter-pill.active {
+      background: var(--accent-secondary);
+      border-color: var(--accent-secondary);
+      color: #080B12;
     }
 
     /* INSTALL MODAL TABS & STEPS */
@@ -1314,7 +1443,7 @@
       border: 1px solid rgba(249, 115, 22, 0.35);
       border-radius: 12px;
       padding: 14px;
-      margin-bottom: 20px;
+      margin-bottom: 16px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
@@ -1346,7 +1475,7 @@
       letter-spacing: 0.1em;
       text-transform: uppercase;
       color: var(--accent-secondary);
-      margin: 20px 0 12px;
+      margin: 14px 0 12px;
     }
 
     .checklist-item {
@@ -1365,6 +1494,11 @@
     .checklist-item.checked {
       border-color: rgba(0, 245, 160, 0.45);
       background: rgba(0, 245, 160, 0.05);
+    }
+
+    .checklist-item.search-match {
+      border-color: var(--accent-primary);
+      box-shadow: 0 0 16px var(--accent-primary-glow);
     }
 
     .custom-checkbox {
@@ -1462,7 +1596,7 @@
 </head>
 <body>
 
-  <!-- TOPBAR -->
+  <!-- TOPBAR + HUD STICKY -->
   <header class="topbar">
     <div class="topbar-inner">
       <div class="brand-group">
@@ -1472,25 +1606,25 @@
             <path d="M12 2C9.5 2 7.2 3.2 5.8 5.1C7.6 4.7 9.5 5.1 11 6.2C8.8 6.4 6.8 7.7 5.7 9.6C7.6 9.1 9.6 9.5 11.2 10.6L10.3 21H12.7L12.1 10.6C13.7 9.5 15.7 9.1 17.6 9.6C16.5 7.7 14.5 6.4 12.3 6.2C13.8 5.1 15.7 4.7 17.5 5.1C16.1 3.2 13.8 2 12 2Z"/>
           </svg>
         </a>
-        <button class="btn-guias-pill" id="topbarGuidesBtn" onclick="document.getElementById('capitulos').scrollIntoView()">GUIAS</button>
+        <button class="btn-guias-pill" id="topbarGuidesBtn" onclick="document.getElementById('capitulos').scrollIntoView()">ROTEIRO</button>
         <button class="btn-baixe-pill" id="topbarInstallBtn" onclick="handleInstallAction()">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
             <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
             <polyline points="7 10 12 15 17 10"></polyline>
             <line x1="12" y1="15" x2="12" y2="3"></line>
           </svg>
-          <span id="topbarInstallLabel">BAIXE</span>
+          <span id="topbarInstallLabel">BAIXAR</span>
         </button>
       </div>
 
       <div class="topbar-actions">
-        <button class="icon-circle-btn" id="btnToggleSearch" aria-label="Buscar">
+        <button class="icon-circle-btn" id="btnToggleSearch" aria-label="Pesquisar">
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
             <circle cx="11" cy="11" r="8"></circle>
             <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
           </svg>
         </button>
-        <button class="lang-pill" id="btnToggleLang" onclick="toggleLanguage()" title="Switch Language (PT / EN)">
+        <button class="lang-pill" id="btnToggleLang" onclick="toggleLanguage()" title="Trocar Idioma (PT / EN)">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <circle cx="12" cy="12" r="10"></circle>
             <line x1="2" y1="12" x2="22" y2="12"></line>
@@ -1508,6 +1642,21 @@
       </div>
     </div>
 
+    <!-- HUD FIXA: PERSONAGEM + SALDO DISPONÍVEL -->
+    <div class="hud-sticky-bar">
+      <div class="hud-char-pills" role="group" aria-label="Filtro Rápido de Personagem">
+        <button class="hud-char-btn" data-char="JASON" onclick="setCharacterFilter('JASON')">JASON</button>
+        <button class="hud-char-btn" data-char="LUCIA" onclick="setCharacterFilter('LUCIA')">LUCIA</button>
+        <button class="hud-char-btn active" data-char="AMBOS" id="hudBtnBoth" onclick="setCharacterFilter('AMBOS')">AMBOS</button>
+      </div>
+
+      <div class="hud-cash-box">
+        <span class="hud-cash-label" id="hudCashLabel">SALDO</span>
+        <span class="hud-cash-prefix">$</span>
+        <input type="number" id="hudMoneyInput" class="hud-cash-input" value="0" min="0" step="50" inputmode="numeric" aria-label="Saldo Disponível" />
+      </div>
+    </div>
+
     <!-- SEARCH DRAWER -->
     <div class="search-drawer" id="searchDrawer">
       <div class="search-input-wrap">
@@ -1515,7 +1664,7 @@
           <circle cx="11" cy="11" r="8"></circle>
           <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
         </svg>
-        <input type="text" id="globalSearchInput" class="search-input" placeholder="Buscar arma, carro, capítulo ou item no My GTA6..." />
+        <input type="text" id="globalSearchInput" class="search-input" placeholder="Procurar arma, carro, capítulo ou item..." />
       </div>
     </div>
 
@@ -1527,20 +1676,19 @@
 
   <main class="container" id="top">
     <!-- BREADCRUMB -->
-    <a href="#capitulos" class="back-link" id="backHomeLink">← VOLTAR PARA HOME</a>
     <div class="breadcrumbs">
       <a href="#top">MY GTA6</a>
       <span>/</span>
-      <a href="#capitulos" id="breadcrumbGuides">GUIAS</a>
+      <a href="#capitulos" id="breadcrumbGuides">CAMPANHA</a>
     </div>
 
     <!-- HERO -->
-    <div class="hero-eyebrow" id="heroEyebrow">MODO HISTÓRIA · POR CAPÍTULO</div>
-    <h1 class="hero-title" id="heroTitle">GUIA DE PROGRESSÃO</h1>
-    <p class="hero-lead" id="heroLead">As melhores armas, carros, melhorias e decisões para cada capítulo do modo história.</p>
-    <p class="hero-sub" id="heroSub">Cada capítulo diz o que comprar primeiro, quanto custa, o que deixar para depois e o que some se você avançar sem pegar. Você marca o que já tem e a conta se refaz sozinha.</p>
+    <div class="hero-eyebrow" id="heroEyebrow">CAMPANHA PRINCIPAL · CAPÍTULO POR CAPÍTULO</div>
+    <h1 class="hero-title" id="heroTitle">PASSO A PASSO DA HISTÓRIA</h1>
+    <p class="hero-lead" id="heroLead">O que pegar, o que comprar e o que evitar em cada fase da campanha.</p>
+    <p class="hero-sub" id="heroSub">Veja o que vale investir primeiro, quanto você vai gastar, o que pode ficar para depois e quais itens somem se você avançar rápido demais. Marque o que já pegou e o saldo atualiza na hora.</p>
 
-    <!-- BOTÃO BAIXE NA HOME -->
+    <!-- BOTÃO BAIXAR NA HOME -->
     <div class="hero-cta-row">
       <button class="btn-hero-download" id="heroInstallBtn" onclick="handleInstallAction()">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
@@ -1548,7 +1696,7 @@
           <polyline points="7 10 12 15 17 10"></polyline>
           <line x1="12" y1="15" x2="12" y2="3"></line>
         </svg>
-        <span id="heroInstallLabel">BAIXE O APP (iOS &amp; ANDROID)</span>
+        <span id="heroInstallLabel">BAIXAR APP (iOS E ANDROID)</span>
       </button>
       <a href="#capitulos" class="btn-hero-secondary" id="heroChaptersBtn">VER CAPÍTULOS ↓</a>
     </div>
@@ -1563,7 +1711,7 @@
         />
       </div>
       <figcaption class="artwork-caption">
-        <span id="artCaptionLeft">ARTE OFICIAL: ROCKSTAR GAMES</span>
+        <span id="artCaptionLeft">IMAGEM OFICIAL · ROCKSTAR GAMES</span>
         <span class="tag-vice">MY GTA6 · LEONIDA</span>
       </figcaption>
     </figure>
@@ -1572,63 +1720,67 @@
     <section id="capitulos">
       <div class="section-header">
         <h2 class="section-title" id="chaptersSectionTitle">CAPÍTULOS</h2>
-        <p class="section-desc" id="chaptersSectionDesc">Sem spoilers aqui. Dentro de cada capítulo, os detalhes das missões ficam ocultos até você liberar.</p>
+        <p class="section-desc" id="chaptersSectionDesc">Tudo livre de spoilers por aqui. Dentro de cada fase, as dicas da história ficam borradas até você liberar.</p>
       </div>
 
       <div class="chapters-grid" id="chaptersListContainer"></div>
     </section>
 
-    <!-- SEÇÃO SEUS AJUSTES -->
+    <!-- SEÇÃO SEUS AJUSTES & BACKUP -->
     <section id="ajustes" class="settings-panel">
       <div class="section-header">
-        <h2 class="section-title" id="settingsSectionTitle">SEUS AJUSTES</h2>
-        <p class="section-desc" id="settingsSectionDesc">Valem para todos os capítulos e ficam salvos neste aparelho.</p>
+        <h2 class="section-title" id="settingsSectionTitle">SUAS OPÇÕES</h2>
+        <p class="section-desc" id="settingsSectionDesc">Aplicam em todas as fases e ficam salvas direto neste aparelho.</p>
       </div>
 
       <div class="control-group">
         <span class="control-label" id="charControlLabel">PERSONAGEM</span>
-        <div class="segmented-control" role="group" aria-label="Character Filter">
+        <div class="segmented-control" role="group" aria-label="Filtro de Personagem">
           <button class="seg-btn" data-char="JASON" onclick="setCharacterFilter('JASON')">JASON</button>
           <button class="seg-btn" data-char="LUCIA" onclick="setCharacterFilter('LUCIA')">LUCIA</button>
           <button class="seg-btn active" data-char="AMBOS" id="segBtnBoth" onclick="setCharacterFilter('AMBOS')">AMBOS</button>
         </div>
-        <p class="char-status-text" id="charStatusText">Mostrando os dois personagens.</p>
+        <p class="char-status-text" id="charStatusText">Exibindo itens dos dois personagens.</p>
       </div>
 
       <div class="budget-subcard">
-        <h3 class="budget-title" id="budgetTitle">ORÇAMENTO</h3>
-        <p class="budget-desc" id="budgetDesc">A conta de cada capítulo considera o que você já marcou como comprado.</p>
+        <h3 class="budget-title" id="budgetTitle">SUA GRANA</h3>
+        <p class="budget-desc" id="budgetDesc">O cálculo de cada capítulo desconta tudo o que você já marcou como pego.</p>
 
-        <span class="control-label" id="availMoneyLabel">DINHEIRO DISPONÍVEL</span>
+        <span class="control-label" id="availMoneyLabel">DINHEIRO EM CONTA E EM MÃOS</span>
         <div class="money-input-box">
           <span class="currency-prefix">$</span>
           <input type="number" id="availableMoneyInput" class="money-input" value="0" min="0" step="50" inputmode="numeric" />
         </div>
-        <p class="money-hint" id="moneyHintText">Some o que está no banco e o que está em mãos. Digite seu dinheiro para comparar com o custo de cada capítulo.</p>
+        <p class="money-hint" id="moneyHintText">Informe quanto dinheiro você tem agora para ver o que já dá para comprar em cada capítulo.</p>
 
         <div class="budget-breakdown-list" id="budgetBreakdownList"></div>
 
         <div class="storage-note">
-          <span id="storageNoteText">Seu progresso fica salvo localmente no My GTA6, sem precisar de login.</span>
-          <button class="btn-reset-all" id="btnResetAll" onclick="resetAllProgress()">Zerar marcações</button>
+          <span id="storageNoteText">Suas marcações ficam guardadas no navegador deste aparelho, sem conta ou senha.</span>
+          <div class="backup-actions">
+            <button class="btn-backup" id="btnExportSave" onclick="exportSaveCode()">📤 Exportar Save</button>
+            <button class="btn-backup" id="btnImportSave" onclick="importSaveCode()">📥 Importar Save</button>
+            <button class="btn-reset-all" id="btnResetAll" onclick="resetAllProgress()">Limpar tudo</button>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- SEÇÃO SELOS DE PRIORIDADE -->
+    <!-- SEÇÃO ETIQUETAS -->
     <section id="selos">
       <div class="section-header">
-        <h2 class="section-title" id="badgesSectionTitle">SELOS DE PRIORIDADE</h2>
-        <p class="section-desc" id="badgesSectionDesc">Todo item do guia leva um destes selos.</p>
+        <h2 class="section-title" id="badgesSectionTitle">ETIQUETAS DO GUIA</h2>
+        <p class="section-desc" id="badgesSectionDesc">Cada item recebe uma etiqueta para facilitar sua escolha.</p>
       </div>
 
       <div class="badges-grid" id="badgesInfoGrid"></div>
     </section>
 
-    <!-- PERGUNTAS FREQUENTES -->
+    <!-- DÚVIDAS RÁPIDAS -->
     <section id="faq">
       <div class="section-header">
-        <h2 class="section-title" id="faqSectionTitle">PERGUNTAS FREQUENTES</h2>
+        <h2 class="section-title" id="faqSectionTitle">DÚVIDAS RÁPIDAS</h2>
       </div>
 
       <div class="faq-list" id="faqListContainer"></div>
@@ -1636,26 +1788,25 @@
 
     <!-- NAVEGAÇÃO INFERIOR -->
     <div class="bottom-nav-actions">
-      <a href="#capitulos" class="btn-ghost" id="bottomAllGuidesBtn">← TODOS OS GUIAS</a>
-      <button class="btn-ghost" id="bottomDownloadBtn" onclick="openInstallModal()">📲 BAIXAR APP (iOS / ANDROID)</button>
+      <a href="#capitulos" class="btn-ghost" id="bottomAllGuidesBtn">↑ VOLTAR AOS CAPÍTULOS</a>
+      <button class="btn-ghost" id="bottomDownloadBtn" onclick="openInstallModal()">📲 INSTALAR APP (iOS / ANDROID)</button>
     </div>
 
-    <!-- RODAPÉ LIMPO MY GTA6 -->
+    <!-- RODAPÉ LIMPO -->
     <footer class="footer-grid">
       <div class="footer-brand-col">
         <a href="#top" class="logo-brand">
           <span class="logo-text">MY GTA6</span>
         </a>
-        <p id="footerTagline">Seu companheiro tático de progressão, checklists e orçamento em Vice City e Leonida.</p>
       </div>
 
       <div>
-        <div class="footer-col-title" id="footerColGuides">GUIAS</div>
+        <div class="footer-col-title" id="footerColGuides">ATALHOS</div>
         <ul class="footer-links" id="footerGuidesLinks"></ul>
       </div>
 
       <div>
-        <div class="footer-col-title" id="footerColExplore">EXPLORE</div>
+        <div class="footer-col-title" id="footerColExplore">MAPA &amp; FASES</div>
         <ul class="footer-links" id="footerExploreLinks"></ul>
       </div>
     </footer>
@@ -1666,11 +1817,11 @@
     <div class="modal-sheet install-sheet">
       <div class="modal-header">
         <div>
-          <div class="chapter-kicker" id="installModalKicker">APLICATIVO OFFLINE · TELA CHEIA</div>
+          <div class="chapter-kicker" id="installModalKicker">MODO OFFLINE · TELA CHEIA</div>
           <h3 class="chapter-name" id="installModalTitle">INSTALAR MY GTA6</h3>
           <div class="chapter-location">IOS (IPHONE / IPAD) &amp; ANDROID</div>
         </div>
-        <button class="modal-close" onclick="closeInstallModal()" aria-label="Close">✕</button>
+        <button class="modal-close" onclick="closeInstallModal()" aria-label="Fechar">✕</button>
       </div>
 
       <div class="modal-body">
@@ -1686,7 +1837,7 @@
         <!-- PAINEL ANDROID -->
         <div class="install-panel active" id="panelAndroid">
           <div class="install-native-box" id="androidNativePromptBox" style="display:none;">
-            <p id="nativePromptDesc">Seu navegador suporta instalação direta em 1 toque:</p>
+            <p id="nativePromptDesc">Seu navegador permite instalar direto em 1 toque:</p>
             <button class="btn-native-trigger" id="nativePromptBtn" onclick="triggerNativeInstall()">INSTALAR AGORA NO ANDROID</button>
           </div>
 
@@ -1708,15 +1859,32 @@
         <div>
           <div class="chapter-kicker" id="modalChapterKicker">CAPÍTULO 01</div>
           <h3 class="chapter-name" id="modalChapterTitle">JUST LIKE PARADISE</h3>
-          <div class="chapter-location" id="modalChapterLoc">KEY LENTO E LEONIDA KEYS</div>
+          <div class="chapter-location" id="modalChapterLoc">KEY LENTO &amp; LEONIDA KEYS</div>
         </div>
-        <button class="modal-close" onclick="closeChapterModal()" aria-label="Close">✕</button>
+        <button class="modal-close" onclick="closeChapterModal()" aria-label="Fechar">✕</button>
       </div>
 
       <div class="modal-body">
+        <!-- CONTROLES RÁPIDOS DENTRO DO MODAL -->
+        <div class="modal-hud-row">
+          <div class="hud-char-pills" role="group">
+            <button class="hud-char-btn" data-char="JASON" onclick="setCharacterFilter('JASON')">JASON</button>
+            <button class="hud-char-btn" data-char="LUCIA" onclick="setCharacterFilter('LUCIA')">LUCIA</button>
+            <button class="hud-char-btn active" data-char="AMBOS" id="modalBtnBoth" onclick="setCharacterFilter('AMBOS')">AMBOS</button>
+          </div>
+          <div class="hud-cash-box">
+            <span class="hud-cash-label" id="modalCashLabel">SALDO</span>
+            <span class="hud-cash-prefix">$</span>
+            <input type="number" id="modalMoneyInput" class="hud-cash-input" value="0" min="0" step="50" inputmode="numeric" />
+          </div>
+        </div>
+
+        <!-- FILTRO POR PRIORIDADE -->
+        <div class="priority-filter-bar" id="modalPriorityFilters"></div>
+
         <div class="spoiler-banner">
-          <span class="spoiler-banner-text" id="spoilerStatusBanner">Modo Anti-Spoiler ativo: detalhes de missões ocultos.</span>
-          <button class="btn-spoiler-toggle" id="btnToggleSpoilers" onclick="toggleSpoilers()">LIBERAR SPOILERS</button>
+          <span class="spoiler-banner-text" id="spoilerStatusBanner">Proteção contra spoilers ligada: dicas das missões ocultas.</span>
+          <button class="btn-spoiler-toggle" id="btnToggleSpoilers" onclick="toggleSpoilers()">MOSTRAR SPOILERS</button>
         </div>
 
         <div class="chapter-meta-grid" id="modalStatsBar"></div>
@@ -1727,260 +1895,283 @@
   </div>
 
   <script>
-    // DICIONÁRIO COMPLETO PT-BR / EN
     const UI_STRINGS = {
       pt: {
-        pageTitle: "My GTA6 — Guia de Progressão, Armas, Carros e Melhorias",
-        guidesBtn: "GUIAS",
-        downloadShort: "BAIXE",
+        pageTitle: "My GTA6 — Passo a Passo da História, Armas, Carros e Grana",
+        guidesBtn: "ROTEIRO",
+        downloadShort: "BAIXAR",
         appActive: "APP ATIVO",
-        searchPlaceholder: "Buscar arma, carro, capítulo ou item no My GTA6...",
+        hudCashLabel: "SALDO",
+        searchPlaceholder: "Procurar arma, carro, capítulo ou item...",
         navLinks: [
-          { href: "#capitulos", text: "Progressão", active: true },
-          { href: "#ajustes", text: "Orçamento & Filtro" },
-          { href: "#selos", text: "Selos de Prioridade" },
-          { href: "#faq", text: "Perguntas Frequentes" },
+          { href: "#capitulos", text: "Capítulos", active: true },
+          { href: "#ajustes", text: "Grana & Backup" },
+          { href: "#selos", text: "Etiquetas" },
+          { href: "#faq", text: "Dúvidas Rápidas" },
           { href: "#install", text: "📲 Baixar App (iOS/Android)", action: "openInstallModal()" },
           { href: "#capitulos", text: "Cap. 01: Key Lento", action: "openChapterModal(1)" },
           { href: "#capitulos", text: "Cap. 02: Port Gellhorn", action: "openChapterModal(2)" },
           { href: "#capitulos", text: "Cap. 03: Vice City", action: "openChapterModal(3)" }
         ],
-        backHome: "← VOLTAR PARA HOME",
-        breadcrumbGuides: "GUIAS",
-        heroEyebrow: "MODO HISTÓRIA · POR CAPÍTULO",
-        heroTitle: "GUIA DE PROGRESSÃO",
-        heroLead: "As melhores armas, carros, melhorias e decisões para cada capítulo do modo história.",
-        heroSub: "Cada capítulo diz o que comprar primeiro, quanto custa, o que deixar para depois e o que some se você avançar sem pegar. Você marca o que já tem e a conta se refaz sozinha.",
-        heroInstallLabel: "BAIXE O APP (iOS & ANDROID)",
-        heroInstalledLabel: "APP INSTALADO NO APARELHO",
+        breadcrumbGuides: "CAMPANHA",
+        heroEyebrow: "CAMPANHA PRINCIPAL · CAPÍTULO POR CAPÍTULO",
+        heroTitle: "PASSO A PASSO DA HISTÓRIA",
+        heroLead: "O que pegar, o que comprar e o que evitar em cada fase da campanha.",
+        heroSub: "Veja o que vale investir primeiro, quanto você vai gastar, o que pode ficar para depois e quais itens somem se você avançar rápido demais. Marque o que já pegou e o saldo atualiza na hora.",
+        heroInstallLabel: "BAIXAR APP (iOS E ANDROID)",
+        heroInstalledLabel: "APP INSTALADO NO CELULAR",
         heroChaptersBtn: "VER CAPÍTULOS ↓",
-        artCaptionLeft: "ARTE OFICIAL: ROCKSTAR GAMES",
+        artCaptionLeft: "IMAGEM OFICIAL · ROCKSTAR GAMES",
         chaptersTitle: "CAPÍTULOS",
-        chaptersDesc: "Sem spoilers aqui. Dentro de cada capítulo, os detalhes das missões ficam ocultos até você liberar.",
-        reserveLabel: "RESERVA SUGERIDA",
-        prepLabel: "SUA PREPARAÇÃO",
-        reviewedLabel: "REVISADO EM",
-        nothingChecked: "Nada marcado ainda",
-        checkedOf: (a, b) => `${a} de ${b} marcados`,
-        openGuideBtn: "ABRIR GUIA →",
-        settingsTitle: "SEUS AJUSTES",
-        settingsDesc: "Valem para todos os capítulos e ficam salvos neste aparelho.",
+        chaptersDesc: "Tudo livre de spoilers por aqui. Dentro de cada fase, as dicas da história ficam borradas até você liberar.",
+        reserveLabel: "GRANA RECOMENDADA",
+        prepLabel: "SEU AVANÇO",
+        reviewedLabel: "ATUALIZADO EM",
+        nothingChecked: "Nenhum item marcado",
+        checkedOf: (a, b) => `${a} de ${b} concluídos`,
+        openGuideBtn: "ABRIR LISTA →",
+        settingsTitle: "SUAS OPÇÕES",
+        settingsDesc: "Aplicam em todas as fases e ficam salvas direto neste aparelho.",
         charLabel: "PERSONAGEM",
         bothBtn: "AMBOS",
         charStatus: {
-          AMBOS: "Mostrando os dois personagens.",
-          JASON: "Filtrando itens exclusivos e compartilhados de Jason.",
-          LUCIA: "Filtrando itens exclusivos e compartilhados de Lucia."
+          AMBOS: "Exibindo itens dos dois personagens.",
+          JASON: "Exibindo itens exclusivos e compartilhados de Jason.",
+          LUCIA: "Exibindo itens exclusivos e compartilhados de Lucia."
         },
-        budgetTitle: "ORÇAMENTO",
-        budgetDesc: "A conta de cada capítulo considera o que você já marcou como comprado.",
-        availMoneyLabel: "DINHEIRO DISPONÍVEL",
-        moneyHintEmpty: "Some o que está no banco e o que está em mãos. Digite seu dinheiro para comparar com o custo de cada capítulo.",
-        moneyHintFilled: (val) => `Saldo informado: ${val}. Valores em verde cabem no seu orçamento atual.`,
+        budgetTitle: "SUA GRANA",
+        budgetDesc: "O cálculo de cada capítulo desconta tudo o que você já marcou como pego.",
+        availMoneyLabel: "DINHEIRO EM CONTA E EM MÃOS",
+        moneyHintEmpty: "Informe quanto dinheiro você tem agora para ver o que já dá para comprar em cada capítulo.",
+        moneyHintFilled: (val) => `Saldo atual: ${val}. Valores em verde já cabem no seu bolso.`,
         chapterPrefix: "Capítulo",
-        essentialsWord: "Essenciais",
-        fullPlanWord: "plano completo",
-        storageNote: "Seu progresso fica salvo localmente no My GTA6, sem precisar de login.",
-        resetBtn: "Zerar marcações",
-        resetConfirm: "Deseja zerar todas as marcações e o saldo informado?",
-        badgesTitle: "SELOS DE PRIORIDADE",
-        badgesDesc: "Todo item do guia leva um destes selos.",
+        essentialsWord: "Obrigatórios",
+        fullPlanWord: "lista completa",
+        storageNote: "Suas marcações ficam guardadas neste aparelho. Use o backup para transferir entre dispositivos.",
+        exportBtn: "📤 Exportar Save",
+        importBtn: "📥 Importar Save",
+        exportSuccess: "Código de backup copiado para a área de transferência! Guarde ou cole em outro aparelho:",
+        importPrompt: "Cole aqui o código de backup gerado pelo My GTA6:",
+        importSuccess: "Progresso restaurado com sucesso!",
+        importError: "Código inválido. Verifique se copiou o texto completo.",
+        resetBtn: "Limpar tudo",
+        resetConfirm: "Quer apagar todas as marcações e zerar o saldo informado?",
+        badgesTitle: "ETIQUETAS DO GUIA",
+        badgesDesc: "Cada item recebe uma etiqueta para facilitar sua escolha.",
         priorities: {
-          "ESSENCIAL": { label: "ESSENCIAL", desc: "Compre antes de seguir no capítulo." },
-          "RECOMENDADO": { label: "RECOMENDADO", desc: "Vale o dinheiro quando o essencial estiver pago." },
-          "OPCIONAL": { label: "OPCIONAL", desc: "Só com dinheiro sobrando." },
-          "NÃO COMPRE": { label: "NÃO COMPRE", desc: "Custa caro para o que entrega, ou piora o que você já tem." },
-          "ITEM GRATUITO": { label: "ITEM GRATUITO", desc: "Não custa nada: é só pegar." },
-          "PODE PERDER": { label: "PODE PERDER", desc: "Some se você avançar sem pegar." }
+          "ESSENCIAL": { label: "PRIORIDADE", desc: "Garanta antes de seguir na história." },
+          "RECOMENDADO": { label: "VALE A PENA", desc: "Ótima compra depois de pegar os itens prioritários." },
+          "OPCIONAL": { label: "SE SOBRAR GRANA", desc: "Compre só se estiver com dinheiro sobrando." },
+          "NÃO COMPRE": { label: "EVITE COMPRAR", desc: "Gasto à toa ou pior do que você já tem." },
+          "ITEM GRATUITO": { label: "DE GRAÇA", desc: "Zero custo — é só ir lá e pegar." },
+          "PODE PERDER": { label: "ITEM PERDÍVEL", desc: "Some para sempre se você passar da fase sem pegar." }
         },
-        faqTitle: "PERGUNTAS FREQUENTES",
+        filterPills: [
+          { key: "ALL", label: "Todos" },
+          { key: "ESSENCIAL", label: "Prioridade" },
+          { key: "ITEM GRATUITO", label: "De Graça" },
+          { key: "PODE PERDER", label: "Perdíveis" }
+        ],
+        noItemsFiltered: "Nenhum item encontrado para este filtro.",
+        faqTitle: "DÚVIDAS RÁPIDAS",
         faqs: [
           {
-            q: "O que é o Guia de Progressão do My GTA6?",
-            a: "É um guia por capítulo do modo história que diz o que comprar, o que melhorar, quanto custa e o que guardar: armas para Jason e Lucia, carros, oficinas e itens que somem se você avançar sem pegar."
+            q: "Para que serve este guia do My GTA6?",
+            a: "Ele mostra fase por fase o que vale comprar, o que melhorar, quanto custa e o que guardar: armas para Jason e Lucia, carros, oficinas e itens raros que somem se você avançar sem pegar."
           },
           {
-            q: "O guia tem spoilers?",
-            a: "Por padrão, não. Os detalhes das missões ficam ocultos, e você escolhe se quer liberar spoilers leves ou o guia completo."
+            q: "Vou tomar spoiler da história?",
+            a: "Não por padrão. As dicas ligadas às missões ficam borradas e você decide se quer revelar ou manter escondidas."
           },
           {
-            q: "Preciso criar conta para salvar meu progresso?",
-            a: "Não. As marcações e o orçamento ficam salvos diretamente na memória do seu aplicativo/navegador."
+            q: "Preciso criar login para salvar?",
+            a: "Não. Tudo o que você marca e o valor em dinheiro ficam salvos direto na memória do seu aparelho, e você pode gerar um código de backup quando quiser."
           },
           {
-            q: "Como instalar o app no iPhone (iOS) e Android?",
-            a: "Toque no botão BAIXE no topo da página. No Android, a instalação nativa abre direto em um clique; no iPhone (Safari), basta tocar em Compartilhar e escolher 'Adicionar à Tela de Início'."
+            q: "Como coloco o app na tela inicial do iPhone ou Android?",
+            a: "Toque no botão BAIXAR no topo da tela. No Android, a instalação abre direto; no iPhone (Safari), toque em Compartilhar e depois em 'Adicionar à Tela de Início'."
           }
         ],
-        bottomAllGuides: "← TODOS OS GUIAS",
-        bottomDownload: "📲 BAIXAR APP (iOS / ANDROID)",
-        footerTagline: "Seu companheiro tático de progressão, checklists e orçamento em Vice City e Leonida.",
-        footerColGuides: "GUIAS",
-        footerColExplore: "EXPLORE",
+        bottomAllGuides: "↑ VOLTAR AOS CAPÍTULOS",
+        bottomDownload: "📲 INSTALAR APP (iOS / ANDROID)",
+        footerColGuides: "ATALHOS",
+        footerColExplore: "MAPA & FASES",
         footerGuides: [
-          { href: "#capitulos", text: "Central de guias →" },
-          { href: "#capitulos", text: "Guia de progressão" },
-          { href: "#selos", text: "Selos de prioridade" },
-          { href: "#ajustes", text: "Calculadora de Orçamento" }
+          { href: "#capitulos", text: "Lista de capítulos" },
+          { href: "#ajustes", text: "Calcular sua grana" },
+          { href: "#selos", text: "Entender etiquetas" },
+          { href: "#faq", text: "Dúvidas rápidas" }
         ],
         footerExplore: [
           { href: "#capitulos", text: "Key Lento", action: "openChapterModal(1)" },
           { href: "#capitulos", text: "Port Gellhorn", action: "openChapterModal(2)" },
           { href: "#capitulos", text: "Vice City", action: "openChapterModal(3)" },
-          { href: "#install", text: "Instalar no Celular", action: "openInstallModal()" }
+          { href: "#install", text: "Baixar no Celular", action: "openInstallModal()" }
         ],
-        installModalKicker: "APLICATIVO OFFLINE · TELA CHEIA",
+        installModalKicker: "MODO OFFLINE · TELA CHEIA",
         installModalTitle: "INSTALAR MY GTA6",
-        nativePromptDesc: "Seu navegador suporta instalação direta em 1 toque:",
+        nativePromptDesc: "Seu navegador permite instalar direto em 1 toque:",
         nativePromptBtn: "INSTALAR AGORA NO ANDROID",
         androidSteps: [
           "Abra <strong>mygta6.app</strong> no <strong>Google Chrome</strong> (ou Samsung Internet / Edge).",
-          "Toque no menu de três pontinhos <span class='inline-icon-pill'>⋮</span> no canto superior direito da tela.",
-          "Selecione <span class='inline-icon-pill'>📲 Instalar aplicativo</span> ou <strong>Adicionar à tela inicial</strong> e confirme."
+          "Toque nos três pontinhos <span class='inline-icon-pill'>⋮</span> no canto superior direito.",
+          "Toque em <span class='inline-icon-pill'>📲 Instalar aplicativo</span> ou <strong>Adicionar à tela inicial</strong> e confirme."
         ],
         iosSteps: [
           "Abra <strong>mygta6.app</strong> usando o navegador <strong>Safari</strong> no seu iPhone ou iPad.",
-          "Na barra inferior do Safari, toque no botão <strong>Compartilhar</strong> <span class='inline-icon-pill'>⬆️</span> (quadrado com seta para cima).",
-          "Role as opções para baixo, toque em <span class='inline-icon-pill'>➕ Adicionar à Tela de Início</span> e depois em <strong>Adicionar</strong>."
+          "Na barra inferior do Safari, toque em <strong>Compartilhar</strong> <span class='inline-icon-pill'>⬆️</span> (quadrado com seta para cima).",
+          "Desça a tela, toque em <span class='inline-icon-pill'>➕ Adicionar à Tela de Início</span> e confirme em <strong>Adicionar</strong>."
         ],
-        alreadyInstalledAlert: "O My GTA6 já está instalado e rodando como aplicativo neste aparelho!",
-        spoilerHidden: "Modo Anti-Spoiler ativo: detalhes das missões ocultos.",
-        spoilerShown: "Spoilers liberados: localizações exatas e contextos de missão visíveis.",
-        unlockSpoilersBtn: "LIBERAR SPOILERS",
-        hideSpoilersBtn: "OCULTAR SPOILERS",
-        essentialsRemaining: "ESSENCIAIS RESTANTES",
-        fullPlanUpper: "PLANO COMPLETO",
-        progressUpper: "PROGRESSO",
-        checklistHeader: (charLabel) => `CHECKLIST INTERATIVO (${charLabel})`,
+        alreadyInstalledAlert: "O My GTA6 já está instalado e rodando como app neste aparelho!",
+        spoilerHidden: "Proteção contra spoilers ligada: dicas das missões ocultas.",
+        spoilerShown: "Spoilers liberados: locais exatos e detalhes das missões visíveis.",
+        unlockSpoilersBtn: "MOSTRAR SPOILERS",
+        hideSpoilersBtn: "ESCONDER SPOILERS",
+        essentialsRemaining: "PRIORITÁRIOS RESTANTES",
+        fullPlanUpper: "LISTA COMPLETA",
+        progressUpper: "CONCLUÍDO",
+        checklistHeader: (charLabel) => `ITENS DO CAPÍTULO (${charLabel})`,
         freeLabel: "GRÁTIS",
-        missionDetailLabel: "Detalhe de Missão:",
+        missionDetailLabel: "Onde pegar / Missão:",
         charTagMap: { AMBOS: "AMBOS", JASON: "JASON", LUCIA: "LUCIA" }
       },
       en: {
-        pageTitle: "My GTA6 — Progression Guide, Best Weapons, Cars & Upgrades",
-        guidesBtn: "GUIDES",
+        pageTitle: "My GTA6 — Story Walkthrough, Weapons, Cars & Cash",
+        guidesBtn: "ROADMAP",
         downloadShort: "GET APP",
         appActive: "APP ACTIVE",
-        searchPlaceholder: "Search weapon, car, chapter or item in My GTA6...",
+        hudCashLabel: "CASH",
+        searchPlaceholder: "Find weapon, car, chapter or item...",
         navLinks: [
-          { href: "#capitulos", text: "Progression", active: true },
-          { href: "#ajustes", text: "Budget & Filter" },
-          { href: "#selos", text: "Priority Badges" },
-          { href: "#faq", text: "FAQ" },
+          { href: "#capitulos", text: "Chapters", active: true },
+          { href: "#ajustes", text: "Cash & Backup" },
+          { href: "#selos", text: "Labels" },
+          { href: "#faq", text: "Quick FAQ" },
           { href: "#install", text: "📲 Get App (iOS/Android)", action: "openInstallModal()" },
           { href: "#capitulos", text: "Ch. 01: Key Lento", action: "openChapterModal(1)" },
           { href: "#capitulos", text: "Ch. 02: Port Gellhorn", action: "openChapterModal(2)" },
           { href: "#capitulos", text: "Ch. 03: Vice City", action: "openChapterModal(3)" }
         ],
-        backHome: "← BACK TO HOME",
-        breadcrumbGuides: "GUIDES",
-        heroEyebrow: "STORY MODE · BY CHAPTER",
-        heroTitle: "PROGRESSION GUIDE",
-        heroLead: "The best weapons, cars, upgrades, and decisions for every chapter of Story Mode.",
-        heroSub: "Each chapter tells you what to buy first, how much it costs, what to save for later, and what disappears if you advance without grabbing it. Check off what you own and the math updates automatically.",
-        heroInstallLabel: "GET THE APP (iOS & ANDROID)",
-        heroInstalledLabel: "APP INSTALLED ON DEVICE",
+        breadcrumbGuides: "CAMPAIGN",
+        heroEyebrow: "MAIN CAMPAIGN · CHAPTER BY CHAPTER",
+        heroTitle: "STORY WALKTHROUGH",
+        heroLead: "What to grab, what to buy, and what to skip in every stage of the campaign.",
+        heroSub: "See what deserves your cash first, total costs, what can wait, and which items vanish if you move forward too fast. Check off what you own and your balance updates automatically.",
+        heroInstallLabel: "GET APP (iOS & ANDROID)",
+        heroInstalledLabel: "APP INSTALLED ON PHONE",
         heroChaptersBtn: "VIEW CHAPTERS ↓",
-        artCaptionLeft: "OFFICIAL ARTWORK: ROCKSTAR GAMES",
+        artCaptionLeft: "OFFICIAL ARTWORK · ROCKSTAR GAMES",
         chaptersTitle: "CHAPTERS",
-        chaptersDesc: "No spoilers here. Inside each chapter, mission details stay hidden until you unlock them.",
-        reserveLabel: "SUGGESTED RESERVE",
-        prepLabel: "YOUR PREP",
-        reviewedLabel: "REVIEWED ON",
-        nothingChecked: "Nothing checked yet",
-        checkedOf: (a, b) => `${a} of ${b} checked`,
-        openGuideBtn: "OPEN GUIDE →",
-        settingsTitle: "YOUR SETTINGS",
+        chaptersDesc: "Zero spoilers here. Inside each chapter, mission hints stay blurred until you reveal them.",
+        reserveLabel: "RECOMMENDED CASH",
+        prepLabel: "YOUR PROGRESS",
+        reviewedLabel: "UPDATED ON",
+        nothingChecked: "No items checked",
+        checkedOf: (a, b) => `${a} of ${b} done`,
+        openGuideBtn: "OPEN LIST →",
+        settingsTitle: "YOUR OPTIONS",
         settingsDesc: "Apply across all chapters and stay saved on this device.",
         charLabel: "CHARACTER",
         bothBtn: "BOTH",
         charStatus: {
-          AMBOS: "Showing both characters.",
-          JASON: "Filtering Jason's exclusive and shared items.",
-          LUCIA: "Filtering Lucia's exclusive and shared items."
+          AMBOS: "Showing items for both characters.",
+          JASON: "Showing Jason's exclusive and shared items.",
+          LUCIA: "Showing Lucia's exclusive and shared items."
         },
-        budgetTitle: "BUDGET",
-        budgetDesc: "Each chapter's calculation accounts for items you already checked off as owned.",
-        availMoneyLabel: "AVAILABLE CASH",
-        moneyHintEmpty: "Add up your bank balance and cash on hand. Enter your money to compare with each chapter's cost.",
-        moneyHintFilled: (val) => `Entered balance: ${val}. Green numbers fit within your current budget.`,
+        budgetTitle: "YOUR CASH",
+        budgetDesc: "Each chapter's total subtracts everything you've already checked off.",
+        availMoneyLabel: "CASH IN BANK & ON HAND",
+        moneyHintEmpty: "Enter how much money you have right now to see what you can already afford in each chapter.",
+        moneyHintFilled: (val) => `Current balance: ${val}. Green amounts fit your current budget.`,
         chapterPrefix: "Chapter",
-        essentialsWord: "Essentials",
-        fullPlanWord: "full plan",
-        storageNote: "Your progress is saved locally in My GTA6 with no login required.",
-        resetBtn: "Reset progress",
-        resetConfirm: "Reset all checked items and entered cash balance?",
-        badgesTitle: "PRIORITY BADGES",
-        badgesDesc: "Every item in the guide carries one of these badges.",
+        essentialsWord: "Must-haves",
+        fullPlanWord: "full list",
+        storageNote: "Your checkmarks stay saved on this device. Use backup to transfer across devices.",
+        exportBtn: "📤 Export Save",
+        importBtn: "📥 Import Save",
+        exportSuccess: "Backup code copied to clipboard! Save it or paste on another device:",
+        importPrompt: "Paste your My GTA6 backup code below:",
+        importSuccess: "Progress restored successfully!",
+        importError: "Invalid backup code. Make sure you copied the full text.",
+        resetBtn: "Clear all",
+        resetConfirm: "Clear all checked items and reset your cash balance?",
+        badgesTitle: "GUIDE LABELS",
+        badgesDesc: "Every item gets a clear label to help you decide.",
         priorities: {
-          "ESSENCIAL": { label: "ESSENTIAL", desc: "Buy before advancing in the chapter." },
-          "RECOMENDADO": { label: "RECOMMENDED", desc: "Worth the cash once essentials are paid." },
-          "OPCIONAL": { label: "OPTIONAL", desc: "Only when you have spare cash." },
-          "NÃO COMPRE": { label: "SKIP / DO NOT BUY", desc: "Too expensive for what it delivers, or worse than what you own." },
-          "ITEM GRATUITO": { label: "FREE ITEM", desc: "Costs nothing — just pick it up." },
-          "PODE PERDER": { label: "MISSABLE", desc: "Disappears permanently if you advance without grabbing it." }
+          "ESSENCIAL": { label: "PRIORITY", desc: "Grab this before advancing the story." },
+          "RECOMENDADO": { label: "WORTH IT", desc: "Great pickup once priority items are covered." },
+          "OPCIONAL": { label: "SPARE CASH", desc: "Buy only if you have extra money left over." },
+          "NÃO COMPRE": { label: "SKIP IT", desc: "Wasted cash or worse than what you already carry." },
+          "ITEM GRATUITO": { label: "FREEBIE", desc: "Costs zero — just go pick it up." },
+          "PODE PERDER": { label: "MISSABLE", desc: "Gone forever if you finish the act without grabbing it." }
         },
-        faqTitle: "FREQUENTLY ASKED QUESTIONS",
+        filterPills: [
+          { key: "ALL", label: "All" },
+          { key: "ESSENCIAL", label: "Priority" },
+          { key: "ITEM GRATUITO", label: "Freebies" },
+          { key: "PODE PERDER", label: "Missable" }
+        ],
+        noItemsFiltered: "No items found for this filter.",
+        faqTitle: "QUICK FAQ",
         faqs: [
           {
-            q: "What is the My GTA6 Progression Guide?",
-            a: "It's a chapter-by-chapter Story Mode guide telling you what to buy, what to upgrade, how much it costs, and what to keep: weapons for Jason and Lucia, cars, garages, and missable items."
+            q: "What is this My GTA6 guide for?",
+            a: "It shows chapter by chapter what's worth buying, what to upgrade, how much it costs, and what to keep: weapons for Jason and Lucia, cars, garages, and missable gear."
           },
           {
-            q: "Does this guide contain spoilers?",
-            a: "By default, no. Mission details are blurred out, and you choose whether to reveal light spoilers or the full walkthrough."
+            q: "Will I see story spoilers?",
+            a: "Not by default. Mission-related hints stay blurred until you choose to unlock them."
           },
           {
-            q: "Do I need an account to save my progress?",
-            a: "No. Your checkmarks and budget are stored directly in your app/browser memory."
+            q: "Do I need an account to save?",
+            a: "No. Everything you check off and your cash balance stay stored directly on your device, and you can generate a backup code anytime."
           },
           {
-            q: "How do I install the app on iPhone (iOS) and Android?",
-            a: "Tap the GET APP button at the top. On Android, native installation opens in one tap; on iPhone (Safari), tap Share and choose 'Add to Home Screen'."
+            q: "How do I add the app to my iPhone or Android home screen?",
+            a: "Tap GET APP at the top. On Android, installation opens directly; on iPhone (Safari), tap Share and choose 'Add to Home Screen'."
           }
         ],
-        bottomAllGuides: "← ALL GUIDES",
-        bottomDownload: "📲 GET APP (iOS / ANDROID)",
-        footerTagline: "Your tactical companion for progression, checklists, and budgeting across Vice City and Leonida.",
-        footerColGuides: "GUIDES",
-        footerColExplore: "EXPLORE",
+        bottomAllGuides: "↑ BACK TO CHAPTERS",
+        bottomDownload: "📲 INSTALL APP (iOS / ANDROID)",
+        footerColGuides: "SHORTCUTS",
+        footerColExplore: "LOCATIONS",
         footerGuides: [
-          { href: "#capitulos", text: "Guides Hub →" },
-          { href: "#capitulos", text: "Progression Guide" },
-          { href: "#selos", text: "Priority Badges" },
-          { href: "#ajustes", text: "Budget Calculator" }
+          { href: "#capitulos", text: "Chapter list" },
+          { href: "#ajustes", text: "Calculate your cash" },
+          { href: "#selos", text: "Guide labels" },
+          { href: "#faq", text: "Quick FAQ" }
         ],
         footerExplore: [
           { href: "#capitulos", text: "Key Lento", action: "openChapterModal(1)" },
           { href: "#capitulos", text: "Port Gellhorn", action: "openChapterModal(2)" },
           { href: "#capitulos", text: "Vice City", action: "openChapterModal(3)" },
-          { href: "#install", text: "Install on Phone", action: "openInstallModal()" }
+          { href: "#install", text: "Get on Phone", action: "openInstallModal()" }
         ],
-        installModalKicker: "OFFLINE APP · FULLSCREEN",
+        installModalKicker: "OFFLINE MODE · FULLSCREEN",
         installModalTitle: "INSTALL MY GTA6",
-        nativePromptDesc: "Your browser supports 1-tap native installation:",
+        nativePromptDesc: "Your browser supports 1-tap installation:",
         nativePromptBtn: "INSTALL NOW ON ANDROID",
         androidSteps: [
           "Open <strong>mygta6.app</strong> in <strong>Google Chrome</strong> (or Samsung Internet / Edge).",
           "Tap the three-dot menu <span class='inline-icon-pill'>⋮</span> in the top-right corner.",
-          "Select <span class='inline-icon-pill'>📲 Install app</span> or <strong>Add to Home screen</strong> and confirm."
+          "Tap <span class='inline-icon-pill'>📲 Install app</span> or <strong>Add to Home screen</strong> and confirm."
         ],
         iosSteps: [
           "Open <strong>mygta6.app</strong> using <strong>Safari</strong> on your iPhone or iPad.",
-          "On Safari's bottom bar, tap the <strong>Share</strong> button <span class='inline-icon-pill'>⬆️</span> (square with upward arrow).",
+          "On Safari's bottom bar, tap <strong>Share</strong> <span class='inline-icon-pill'>⬆️</span> (square with upward arrow).",
           "Scroll down, tap <span class='inline-icon-pill'>➕ Add to Home Screen</span>, and confirm with <strong>Add</strong>."
         ],
         alreadyInstalledAlert: "My GTA6 is already installed and running as an app on this device!",
-        spoilerHidden: "Anti-Spoiler Mode active: mission details hidden.",
-        spoilerShown: "Spoilers unlocked: exact locations and mission contexts visible.",
-        unlockSpoilersBtn: "UNLOCK SPOILERS",
+        spoilerHidden: "Spoiler shield on: mission hints are hidden.",
+        spoilerShown: "Spoilers unlocked: exact locations and mission details visible.",
+        unlockSpoilersBtn: "SHOW SPOILERS",
         hideSpoilersBtn: "HIDE SPOILERS",
-        essentialsRemaining: "ESSENTIALS LEFT",
-        fullPlanUpper: "FULL PLAN",
-        progressUpper: "PROGRESS",
-        checklistHeader: (charLabel) => `INTERACTIVE CHECKLIST (${charLabel})`,
+        essentialsRemaining: "PRIORITY LEFT",
+        fullPlanUpper: "FULL LIST",
+        progressUpper: "COMPLETED",
+        checklistHeader: (charLabel) => `CHAPTER ITEMS (${charLabel})`,
         freeLabel: "FREE",
-        missionDetailLabel: "Mission Detail:",
+        missionDetailLabel: "Where to get / Mission:",
         charTagMap: { AMBOS: "BOTH", JASON: "JASON", LUCIA: "LUCIA" }
       }
     };
@@ -1991,72 +2182,72 @@
         num: "01",
         kicker: { pt: "CAPÍTULO 1", en: "CHAPTER 1" },
         title: "JUST LIKE PARADISE",
-        location: { pt: "KEY LENTO E LEONIDA KEYS", en: "KEY LENTO & LEONIDA KEYS" },
+        location: "KEY LENTO & LEONIDA KEYS",
         summary: {
-          pt: "O começo em Key Lento: a primeira arma longa pela metade do preço, três armas de graça, o rifle que vale comprar assim que a conta no banco abrir e por que o carro não merece o seu dinheiro agora.",
-          en: "Starting out in Key Lento: your first long gun at half price, three free weapons, the rifle worth buying as soon as your bank account opens, and why your starter car isn't worth your cash right now."
+          pt: "Início em Key Lento: aproveite a primeira arma longa pela metade do preço, recolha três armas de graça pela costa, compre o rifle certo assim que liberar o banco e não gaste dinheiro tunando o carro inicial.",
+          en: "Starting in Key Lento: grab your first long gun at half price, pick up three free weapons along the coast, buy the right rifle as soon as your bank opens, and don't waste cash tuning your starter car."
         },
         suggestedReserve: 1000,
-        reviewedAt: { pt: "22 de nov. de 2026", en: "Nov 22, 2026" },
+        reviewedAt: { pt: "22 nov. 2026", en: "Nov 22, 2026" },
         items: [
           {
             id: "c1-pump-shotgun",
-            name: { pt: "Escopeta Pump-Action (Desconto Inicial)", en: "Pump-Action Shotgun (Starter Discount)" },
+            name: { pt: "Escopeta Pump-Action (Metade do Preço)", en: "Pump-Action Shotgun (Half Price)" },
             cost: 350,
             priority: "ESSENCIAL",
             character: "AMBOS",
             desc: {
-              pt: "Primeira arma longa pela metade do preço na loja de penhores de Key Lento.",
-              en: "First long gun at half price inside the Key Lento pawn shop."
+              pt: "Primeira arma pesada com 50% de desconto na loja de penhores de Key Lento.",
+              en: "First heavy weapon at 50% off inside the Key Lento pawn shop."
             },
             spoiler: {
-              pt: "Disponível logo após a segunda missão introdutória antes de atravessar a ponte para Leonida Keys.",
-              en: "Available right after the second intro mission before crossing the bridge into Leonida Keys."
+              pt: "Libera logo depois da segunda missão inicial, antes de cruzar a ponte para Leonida Keys.",
+              en: "Unlocks right after the second intro mission, before crossing the bridge to Leonida Keys."
             }
           },
           {
             id: "c1-carbine-rifle",
-            name: { pt: "Carabina Tática (Banco Desbloqueado)", en: "Tactical Carbine Rifle (Bank Unlocked)" },
+            name: { pt: "Carabina Tática (Após Abrir o Banco)", en: "Tactical Carbine Rifle (After Bank Opens)" },
             cost: 1700,
             priority: "RECOMENDADO",
             character: "JASON",
             desc: {
-              pt: "O rifle que vale comprar assim que a conta no banco abrir para limpar emboscadas.",
-              en: "The rifle worth buying as soon as your bank account opens to clear ambushes."
+              pt: "Melhor rifle para comprar assim que sua conta bancária abrir e encarar emboscadas.",
+              en: "Best rifle to buy as soon as your bank account opens to handle ambushes."
             },
             spoiler: {
-              pt: "Compre antes do assalto ao depósito de barcos em Bahia Honda.",
-              en: "Buy it before the boatyard raid in Bahia Honda."
+              pt: "Compre antes da invasão ao depósito de barcos em Bahia Honda.",
+              en: "Buy before the boatyard raid in Bahia Honda."
             }
           },
           {
             id: "c1-free-pistol",
-            name: { pt: "Pistola Pesada 9mm (Barco Abandonado)", en: "Heavy 9mm Pistol (Abandoned Boat)" },
+            name: { pt: "Pistola Pesada 9mm (Barco Encalhado)", en: "Heavy 9mm Pistol (Grounded Boat)" },
             cost: 0,
             priority: "ITEM GRATUITO",
             character: "LUCIA",
             desc: {
-              pt: "Uma das três armas gratuitas escondidas no perímetro costeiro de Key Lento.",
-              en: "One of three free weapons hidden along the Key Lento coastline."
+              pt: "Primeira das três armas grátis escondidas na costa de Key Lento.",
+              en: "First of three free weapons hidden along the Key Lento shore."
             },
             spoiler: {
-              pt: "No convés inferior do barco encalhado ao sul do píer principal.",
-              en: "On the lower deck of the grounded boat south of the main pier."
+              pt: "Fica no convés inferior do barco encalhado ao sul do píer principal.",
+              en: "Located on the lower deck of the grounded boat south of the main pier."
             }
           },
           {
             id: "c1-free-smg",
-            name: { pt: "Submetralhadora Compacta (Docas)", en: "Compact SMG (Docks)" },
+            name: { pt: "Submetralhadora Compacta (Docks)", en: "Compact SMG (Docks)" },
             cost: 0,
             priority: "ITEM GRATUITO",
             character: "AMBOS",
             desc: {
-              pt: "Segunda arma gratuita da região; economiza munição de rifle no início.",
-              en: "Second free weapon in the area; saves rifle ammo early on."
+              pt: "Segunda arma gratuita da área; poupa munição de rifle nas primeiras missões.",
+              en: "Second free weapon in the area; saves rifle ammo during early missions."
             },
             spoiler: {
-              pt: "Dentro do contêiner azul destrancado atrás do galpão de pesca.",
-              en: "Inside the unlocked blue shipping container behind the fishing shed."
+              pt: "Dentro de um contêiner azul aberto atrás do galpão de pesca.",
+              en: "Inside an unlocked blue shipping container behind the fishing shed."
             }
           },
           {
@@ -2066,27 +2257,27 @@
             priority: "ITEM GRATUITO",
             character: "JASON",
             desc: {
-              pt: "Terceira arma gratuita encontrada na trilha dos manguezais.",
-              en: "Third free weapon found along the mangrove trail."
+              pt: "Terceira arma grátis escondida na trilha dos manguezais.",
+              en: "Third free weapon hidden along the mangrove trail."
             },
             spoiler: {
-              pt: "Cravado no tronco próximo ao acampamento abandonado em Leonida Keys.",
+              pt: "Cravado em um tronco perto do acampamento abandonado em Leonida Keys.",
               en: "Stuck in a tree stump near the abandoned camp in Leonida Keys."
             }
           },
           {
             id: "c1-car-upgrade",
-            name: { pt: "Blindagem & Tuning de Carro Inicial", en: "Starter Car Armor & Tuning" },
+            name: { pt: "Blindagem e Tuning no Carro Inicial", en: "Armor & Tuning on Starter Car" },
             cost: 2400,
             priority: "NÃO COMPRE",
             character: "AMBOS",
             desc: {
-              pt: "O carro inicial não merece seu dinheiro agora — será substituído na transição de capítulo.",
-              en: "Your starter car isn't worth the cash right now — it gets replaced during the chapter transition."
+              pt: "Não gaste no primeiro carro — ele será trocado na virada de capítulo.",
+              en: "Don't spend cash on your starter car — it gets swapped out at the chapter transition."
             },
             spoiler: {
-              pt: "Você perde o veículo atual na fuga para Kelly County no encerramento do Capítulo 1.",
-              en: "You lose your current vehicle during the escape to Kelly County at the end of Chapter 1."
+              pt: "Você perde esse carro na fuga para Kelly County no final do Capítulo 1.",
+              en: "You lose this vehicle during the escape to Kelly County at the end of Chapter 1."
             }
           }
         ]
@@ -2096,57 +2287,57 @@
         num: "02",
         kicker: { pt: "CAPÍTULO 2", en: "CHAPTER 2" },
         title: "PARADISE LOST",
-        location: { pt: "PORT GELLHORN (KELLY COUNTY)", en: "PORT GELLHORN (KELLY COUNTY)" },
+        location: "PORT GELLHORN (KELLY COUNTY)",
         summary: {
-          pt: "Port Gellhorn: recupere as armas que você comprou, use bem o único registro de carro gratuito, pegue as variantes de armas espalhadas pela região e junte o dinheiro que a história exige para seguir em frente.",
-          en: "Port Gellhorn: recover the weapons you bought, spend your single free car registration wisely, grab weapon variants scattered around the region, and save up the cash the story demands to move forward."
+          pt: "Chegada a Port Gellhorn: recupere suas armas antigas, aproveite bem o único registro gratuito de veículo, colete as variantes espalhadas pelo mapa e junte a quantia exigida para avançar na trama.",
+          en: "Arriving in Port Gellhorn: recover your earlier weapons, use your single free vehicle registration wisely, collect scattered weapon variants, and save up the cash required to advance the plot."
         },
         suggestedReserve: 15000,
-        reviewedAt: { pt: "22 de nov. de 2026", en: "Nov 22, 2026" },
+        reviewedAt: { pt: "22 nov. 2026", en: "Nov 22, 2026" },
         items: [
           {
             id: "c2-recover-stash",
-            name: { pt: "Recuperar Arsenal no Porta-Malas", en: "Recover Stashed Weapons in Trunk" },
+            name: { pt: "Resgatar Arsenal do Capítulo 1", en: "Recover Chapter 1 Weapon Stash" },
             cost: 0,
             priority: "ESSENCIAL",
             character: "AMBOS",
             desc: {
-              pt: "Recupere imediatamente as armas compradas no Capítulo 1 assim que chegar ao motel.",
-              en: "Immediately retrieve the weapons bought in Chapter 1 upon arriving at the motel."
+              pt: "Pegue de volta as armas compradas antes assim que chegar ao Motel Sunview.",
+              en: "Retrieve your previously bought guns right after reaching Sunview Motel."
             },
             spoiler: {
-              pt: "Acesse o esconderijo atrás do Motel Sunview antes de aceitar contratos em Port Gellhorn.",
-              en: "Access the stash behind Sunview Motel before taking contracts in Port Gellhorn."
+              pt: "Abra o esconderijo atrás do Motel Sunview antes de iniciar contratos em Port Gellhorn.",
+              en: "Open the stash behind Sunview Motel before taking contracts in Port Gellhorn."
             }
           },
           {
             id: "c2-free-car-reg",
-            name: { pt: "Registro Único de Carro Gratuito (Garage Pass)", en: "Single Free Car Registration (Garage Pass)" },
+            name: { pt: "Voucher de Registro Grátis de Carro", en: "Free Car Registration Voucher" },
             cost: 0,
             priority: "ESSENCIAL",
             character: "AMBOS",
             desc: {
-              pt: "Use o único voucher de registro gratuito em um sedã esportivo ou muscle de 4 portas.",
-              en: "Use your single free registration voucher on a sports sedan or 4-door muscle car."
+              pt: "Use seu único registro gratuito em um sedã esportivo ou muscle de 4 portas.",
+              en: "Spend your single free registration pass on a sports sedan or 4-door muscle car."
             },
             spoiler: {
-              pt: "A oficina de Port Gellhorn libera um registro grátis; não desperdice em carros comuns.",
-              en: "The Port Gellhorn chop shop grants one free registration; don't waste it on common street cars."
+              pt: "A oficina de Port Gellhorn dá um registro grátis; não gaste em carros lentos.",
+              en: "The Port Gellhorn garage grants one free registration; don't waste it on slow street cars."
             }
           },
           {
             id: "c2-ammo-pouch",
-            name: { pt: "Bandoleira e Carregador Estendido", en: "Ammo Bandolier & Extended Mag" },
+            name: { pt: "Bandoleira e Pente Estendido", en: "Ammo Bandolier & Extended Mag" },
             cost: 250,
             priority: "RECOMENDADO",
             character: "JASON",
             desc: {
-              pt: "Aumenta a capacidade de reserva para tiroteios longos nas rodovias de Kelly County.",
-              en: "Boosts reserve ammo capacity for prolonged shootouts on Kelly County highways."
+              pt: "Aumenta o limite de munição para tiroteios longos nas estradas de Kelly County.",
+              en: "Increases ammo capacity for long shootouts along Kelly County highways."
             },
             spoiler: {
-              pt: "Vendido no armeiro clandestino atrás da oficina mecânica.",
-              en: "Sold by the underground gunsmith behind the auto repair shop."
+              pt: "Comprado com o armeiro clandestino atrás da oficina mecânica.",
+              en: "Bought from the underground gunsmith behind the auto repair shop."
             }
           },
           {
@@ -2156,8 +2347,8 @@
             priority: "PODE PERDER",
             character: "LUCIA",
             desc: {
-              pt: "Variante única espalhada na zona industrial; some após concluir o ato.",
-              en: "Unique variant hidden in the industrial district; disappears once the act ends."
+              pt: "Modelo exclusivo escondido na zona industrial; some ao terminar este ato.",
+              en: "Exclusive variant hidden in the industrial zone; disappears once this act ends."
             },
             spoiler: {
               pt: "No escritório do segundo andar da fábrica abandonada de gelo.",
@@ -2171,68 +2362,68 @@
         num: "03",
         kicker: { pt: "CAPÍTULO 3", en: "CHAPTER 3" },
         title: "TITS ASS DRUG MONEY",
-        location: { pt: "VICE CITY", en: "VICE CITY" },
+        location: "VICE CITY",
         summary: {
-          pt: "O capítulo de Vice City: um carro especial para registrar e melhorar, pistolas silenciadas para os dois, um rifle automático e três itens únicos que somem se você passar direto.",
-          en: "The Vice City chapter: a special car to register and upgrade, silenced pistols for both protagonists, an automatic rifle, and three unique items that vanish if you rush past them."
+          pt: "Abertura de Vice City: garanta um carro especial para registrar e turbinar, compre pistolas com silenciador para os dois, pegue um rifle automático e não deixe passar três itens raros que somem se você avançar.",
+          en: "Vice City opens up: lock in a special car to register and upgrade, buy silenced pistols for both protagonists, pick up an automatic rifle, and grab three rare items before they vanish."
         },
         suggestedReserve: 15000,
-        reviewedAt: { pt: "22 de nov. de 2026", en: "Nov 22, 2026" },
+        reviewedAt: { pt: "22 nov. 2026", en: "Nov 22, 2026" },
         items: [
           {
             id: "c3-silenced-pistols",
-            name: { pt: "Par de Pistolas Silenciadas (Jason & Lucia)", en: "Pair of Silenced Pistols (Jason & Lucia)" },
+            name: { pt: "Pistolas com Silenciador (Jason e Lucia)", en: "Silenced Pistols (Jason & Lucia)" },
             cost: 1870,
             priority: "ESSENCIAL",
             character: "AMBOS",
             desc: {
-              pt: "Indispensáveis para infiltrações noturnas em boates e mansões de Vice City.",
-              en: "Essential for night infiltrations inside Vice City nightclubs and mansions."
+              pt: "Fundamentais para invadir boates e mansões sem disparar alarmes.",
+              en: "Crucial for sneaking into nightclubs and mansions without triggering alarms."
             },
             spoiler: {
-              pt: "Necessárias para bônus furtivo nas missões de Ocean Drive e Starfish Island.",
+              pt: "Garantem bônus furtivo nas missões de Ocean Drive e Starfish Island.",
               en: "Required for stealth bonuses during Ocean Drive and Starfish Island missions."
             }
           },
           {
             id: "c3-special-car",
-            name: { pt: "Registro + Melhorias de Motor do Carro Especial", en: "Special Car Registration + Engine Upgrades" },
+            name: { pt: "Registro e Melhorias no Carro Especial", en: "Special Car Registration & Upgrades" },
             cost: 6000,
             priority: "ESSENCIAL",
             character: "AMBOS",
             desc: {
-              pt: "Garante velocidade de fuga e resistência nas perseguições urbanas de Vice City.",
-              en: "Ensures getaway speed and durability during high-heat Vice City chases."
+              pt: "Dá velocidade e resistência para escapar das perseguições em Vice City.",
+              en: "Gives the speed and durability needed to shake off Vice City pursuits."
             },
             spoiler: {
-              pt: "Registre o cupê V8 obtido na missão da marina e instale freios e turbo nível 2.",
-              en: "Register the V8 coupe acquired in the marina mission and install Level 2 brakes and turbo."
+              pt: "Registre o cupê V8 ganho na missão da marina e equipe freios e turbo nível 2.",
+              en: "Register the V8 coupe earned in the marina mission and equip Level 2 brakes and turbo."
             }
           },
           {
             id: "c3-auto-rifle",
-            name: { pt: "Rifle Automático Pesado + Mira Holográfica", en: "Heavy Automatic Rifle + Holo Sight" },
+            name: { pt: "Rifle Automático Pesado + Mira Holográfica", en: "Heavy Auto Rifle + Holo Sight" },
             cost: 13800,
             priority: "RECOMENDADO",
             character: "JASON",
             desc: {
-              pt: "Principal arma de fogo contínuo para o restante da campanha em Vice City.",
-              en: "Primary sustained-fire weapon for the rest of the Vice City campaign."
+              pt: "Arma principal de fogo rápido para encarar o restante da campanha.",
+              en: "Main rapid-fire weapon to carry you through the rest of the campaign."
             },
             spoiler: {
-              pt: "Disponível na Ammu-Nation de Little Havana após abrir o cofre do clube.",
-              en: "Available at Little Havana Ammu-Nation after cracking the club vault."
+              pt: "Libera na Ammu-Nation de Little Havana após abrir o cofre do clube.",
+              en: "Unlocks at Little Havana Ammu-Nation after cracking the club vault."
             }
           },
           {
             id: "c3-unique-1",
-            name: { pt: "Item Único #1: Pistola Dourada de Colecionador", en: "Unique Item #1: Collector's Gold Pistol" },
+            name: { pt: "Item Raro #1: Pistola Dourada", en: "Rare Item #1: Gold Collector's Pistol" },
             cost: 0,
             priority: "PODE PERDER",
             character: "LUCIA",
             desc: {
-              pt: "Primeiro dos três itens únicos que somem se você avançar sem pegar.",
-              en: "First of three unique items that disappear if you advance without grabbing them."
+              pt: "Primeiro de três itens únicos que somem se você seguir sem pegar.",
+              en: "First of three unique items that vanish if you advance without grabbing them."
             },
             spoiler: {
               pt: "Dentro do cofre aberto na cobertura durante a festa em Vice Beach.",
@@ -2241,32 +2432,32 @@
           },
           {
             id: "c3-unique-2",
-            name: { pt: "Item Único #2: Jaqueta Tática Balística", en: "Unique Item #2: Ballistic Tactical Jacket" },
+            name: { pt: "Item Raro #2: Jaqueta Tática Balística", en: "Rare Item #2: Ballistic Tactical Jacket" },
             cost: 0,
             priority: "PODE PERDER",
             character: "JASON",
             desc: {
-              pt: "Segundo item único perdível; reduz dano de submetralhadoras em 15%.",
-              en: "Second missable unique item; reduces incoming SMG damage by 15%."
+              pt: "Segundo item perdível; corta em 15% o dano de submetralhadoras.",
+              en: "Second missable item; cuts incoming SMG damage by 15%."
             },
             spoiler: {
-              pt: "Vestiário VIP do galpão portuário antes de detonar os barcos.",
-              en: "VIP locker room inside the dockside warehouse before rigging the boats."
+              pt: "No vestiário VIP do galpão do porto antes de explodir os barcos.",
+              en: "In the VIP locker room of the dock warehouse before rigging the boats."
             }
           },
           {
             id: "c3-unique-3",
-            name: { pt: "Item Único #3: Faca Tática de Carbono", en: "Unique Item #3: Carbon Tactical Knife" },
+            name: { pt: "Item Raro #3: Faca Tática de Carbono", en: "Rare Item #3: Carbon Tactical Knife" },
             cost: 0,
             priority: "PODE PERDER",
             character: "AMBOS",
             desc: {
-              pt: "Terceiro item único perdível exclusivo deste capítulo.",
-              en: "Third missable unique item exclusive to this chapter."
+              pt: "Terceiro item exclusivo desta fase que desaparece se ficar para trás.",
+              en: "Third chapter-exclusive item that disappears if left behind."
             },
             spoiler: {
-              pt: "Sobre a mesa de escritório na sala de segurança do iate.",
-              en: "On the desk inside the yacht's security room."
+              pt: "Em cima da mesa na sala de segurança do iate.",
+              en: "On top of the desk inside the yacht's security room."
             }
           }
         ]
@@ -2276,56 +2467,56 @@
         num: "04",
         kicker: { pt: "CAPÍTULO 4", en: "CHAPTER 4" },
         title: "VICE CITY, BABY",
-        location: { pt: "VICE CITY & REGIÃO METROPOLITANA", en: "VICE CITY & METRO AREA" },
+        location: "VICE CITY & METRO AREA",
         summary: {
-          pt: "Capítulo com 25 missões principais, nove tarefas e várias missões paralelas. O que os dados confirmam de equipamento: três armas únicas gratuitas, duas delas ganhas em Disparos Fotográficos. Armas melhores, carros e preços deste capítulo ainda não estão confirmados.",
-          en: "A massive chapter featuring 25 main missions, nine tasks, and multiple side quests. Confirmed gear data: three free unique weapons, two earned via Photo Shoots. Top-tier weapons, cars, and prices for this chapter remain unconfirmed."
+          pt: "Fase gigante com 25 missões principais, nove tarefas e várias atividades extras. Equipamentos confirmados até agora: três armas raras gratuitas, sendo duas ganhas nos Disparos Fotográficos. Preços de carros e armas avançadas desta etapa seguem em atualização.",
+          en: "Massive chapter with 25 main missions, nine tasks, and plenty of side activities. Confirmed gear so far: three free rare weapons, two earned via Photo Shoots. Prices for top-tier cars and weapons here are still being updated."
         },
         suggestedReserve: null,
-        reviewedAt: { pt: "2 de dez. de 2026", en: "Dec 2, 2026" },
+        reviewedAt: { pt: "02 dez. 2026", en: "Dec 2, 2026" },
         items: [
           {
             id: "c4-photo-1",
-            name: { pt: "Arma Única Gratuita #1 (Disparos Fotográficos)", en: "Free Unique Weapon #1 (Photo Shoots)" },
+            name: { pt: "Arma Rara Grátis #1 (Disparos Fotográficos)", en: "Free Rare Weapon #1 (Photo Shoots)" },
             cost: 0,
             priority: "ITEM GRATUITO",
             character: "LUCIA",
             desc: {
-              pt: "Recompensa confirmada ao completar a primeira série de Disparos Fotográficos.",
-              en: "Confirmed reward for completing the first series of Photo Shoots."
+              pt: "Prêmio garantido ao fechar a primeira etapa dos Disparos Fotográficos.",
+              en: "Guaranteed reward upon finishing the first set of Photo Shoots."
             },
             spoiler: {
-              pt: "Entregue no ponto de encontro em Wynwood após fotografar os 10 murais.",
-              en: "Delivered at the Wynwood meetup spot after photographing all 10 murals."
+              pt: "Retire no ponto de encontro em Wynwood depois de fotografar os 10 murais.",
+              en: "Pick it up at the Wynwood meetup spot after photographing all 10 murals."
             }
           },
           {
             id: "c4-photo-2",
-            name: { pt: "Arma Única Gratuita #2 (Disparos Fotográficos)", en: "Free Unique Weapon #2 (Photo Shoots)" },
+            name: { pt: "Arma Rara Grátis #2 (Disparos Fotográficos)", en: "Free Rare Weapon #2 (Photo Shoots)" },
             cost: 0,
             priority: "ITEM GRATUITO",
             character: "JASON",
             desc: {
-              pt: "Segunda recompensa gratuita da linha de Disparos Fotográficos.",
-              en: "Second free reward from the Photo Shoots questline."
+              pt: "Segunda recompensa gratuita da sequência de Disparos Fotográficos.",
+              en: "Second free reward from the Photo Shoots challenge."
             },
             spoiler: {
-              pt: "Liberada ao concluir o álbum completo da zona portuária e Downtown.",
-              en: "Unlocked after finishing the full Port & Downtown photo album."
+              pt: "Libera ao completar o álbum do porto e de Downtown.",
+              en: "Unlocks after completing the Port and Downtown photo album."
             }
           },
           {
             id: "c4-unique-3",
-            name: { pt: "Arma Única Gratuita #3 (Tarefa Paralela)", en: "Free Unique Weapon #3 (Side Task)" },
+            name: { pt: "Arma Rara Grátis #3 (Tarefa Secundária)", en: "Free Rare Weapon #3 (Side Task)" },
             cost: 0,
             priority: "ITEM GRATUITO",
             character: "AMBOS",
             desc: {
-              pt: "Terceira arma única gratuita confirmada nos dados do capítulo.",
-              en: "Third free unique weapon confirmed in chapter data."
+              pt: "Terceira arma exclusiva gratuita confirmada nesta etapa.",
+              en: "Third free exclusive weapon confirmed in this chapter."
             },
             spoiler: {
-              pt: "Recompensa da nona tarefa secundária na região norte.",
+              pt: "Prêmio da nona tarefa secundária na região norte.",
               en: "Reward for completing the ninth side task in the northern district."
             }
           }
@@ -2336,42 +2527,42 @@
         num: "05",
         kicker: { pt: "CAPÍTULO 5", en: "CHAPTER 5" },
         title: "TOP OF THE WORLD, MA",
-        location: { pt: "LEONIDA (ATO FINAL)", en: "LEONIDA (FINAL ACT)" },
+        location: "LEONIDA",
         summary: {
-          pt: "O capítulo final: sete missões principais e três tarefas. Os dados não ligam armas, carros ou preços a ele. O foco aqui é a ordem, o salvamento antes da última missão e o que conferir antes de avançar.",
-          en: "The final chapter: seven main missions and three tasks. Data links no weapons, cars, or prices to it. Focus here is mission order, creating a manual save before the finale, and checking missables before advancing."
+          pt: "Reta final com sete missões principais e três tarefas. Não há compras obrigatórias ligadas a esta etapa — o segredo aqui é a ordem das missões, criar um save manual antes do desfecho e conferir pendências.",
+          en: "Final stretch with seven main missions and three tasks. There are no mandatory purchases tied to this stage — the key here is mission order, creating a manual save before the finale, and checking loose ends."
         },
         suggestedReserve: null,
-        reviewedAt: { pt: "2 de dez. de 2026", en: "Dec 2, 2026" },
+        reviewedAt: { pt: "02 dez. 2026", en: "Dec 2, 2026" },
         items: [
           {
             id: "c5-manual-save",
-            name: { pt: "Criar Save Manual Dedicado Antes da Missão 7", en: "Create Dedicated Manual Save Before Mission 7" },
+            name: { pt: "Salvar Manualmente Antes da Missão 7", en: "Create Manual Save Before Mission 7" },
             cost: 0,
             priority: "ESSENCIAL",
             character: "AMBOS",
             desc: {
-              pt: "Garante acesso imediato a todas as escolhas finais sem precisar recomeçar o ato.",
-              en: "Guarantees instant access to all ending choices without replaying the act."
+              pt: "Permite testar todos os finais sem precisar jogar o capítulo inteiro de novo.",
+              en: "Lets you experience every ending without replaying the entire chapter."
             },
             spoiler: {
-              pt: "Salve em um slot separado logo após concluir a sexta missão principal.",
+              pt: "Salve em um espaço separado logo depois de terminar a sexta missão.",
               en: "Save in a separate slot right after finishing the sixth main mission."
             }
           },
           {
             id: "c5-check-missables",
-            name: { pt: "Conferir Tarefas e Itens Perdíveis Pendentes", en: "Check Pending Tasks & Missable Items" },
+            name: { pt: "Revisar Tarefas e Itens Perdíveis", en: "Review Pending Tasks & Missables" },
             cost: 0,
             priority: "RECOMENDADO",
             character: "AMBOS",
             desc: {
-              pt: "Revise os capítulos anteriores e garanta munição e coletes no máximo.",
-              en: "Review earlier chapters and top off all ammo and body armor."
+              pt: "Confira os capítulos anteriores e encha munição e coletes antes da missão final.",
+              en: "Check earlier chapters and max out ammo and armor before the final mission."
             },
             spoiler: {
-              pt: "Após iniciar a sétima missão, o mundo livre fica bloqueado até os créditos.",
-              en: "Once Mission 7 begins, free roam is locked until the end credits."
+              pt: "Ao iniciar a sétima missão, o mapa livre trava até os créditos finais.",
+              en: "Once Mission 7 starts, free roam is locked until the end credits."
             }
           }
         ]
@@ -2385,6 +2576,7 @@
       money: 0,
       spoilersUnlocked: false,
       activeModalChapterId: null,
+      modalPriorityFilter: "ALL",
       lang: "pt"
     };
 
@@ -2434,6 +2626,10 @@
 
       document.getElementById("langCodeLabel").textContent = appState.lang.toUpperCase();
       document.getElementById("topbarGuidesBtn").textContent = s.guidesBtn;
+      document.getElementById("hudCashLabel").textContent = s.hudCashLabel;
+      document.getElementById("modalCashLabel").textContent = s.hudCashLabel;
+      document.getElementById("hudBtnBoth").textContent = s.bothBtn;
+      document.getElementById("modalBtnBoth").textContent = s.bothBtn;
       document.getElementById("globalSearchInput").placeholder = s.searchPlaceholder;
 
       // Nav Drawer
@@ -2444,7 +2640,6 @@
       }).join("");
 
       // Hero & Breadcrumbs
-      document.getElementById("backHomeLink").textContent = s.backHome;
       document.getElementById("breadcrumbGuides").textContent = s.breadcrumbGuides;
       document.getElementById("heroEyebrow").textContent = s.heroEyebrow;
       document.getElementById("heroTitle").textContent = s.heroTitle;
@@ -2457,7 +2652,7 @@
       document.getElementById("chaptersSectionTitle").textContent = s.chaptersTitle;
       document.getElementById("chaptersSectionDesc").textContent = s.chaptersDesc;
 
-      // Settings & Budget
+      // Settings & Budget & Backup
       document.getElementById("settingsSectionTitle").textContent = s.settingsTitle;
       document.getElementById("settingsSectionDesc").textContent = s.settingsDesc;
       document.getElementById("charControlLabel").textContent = s.charLabel;
@@ -2466,6 +2661,8 @@
       document.getElementById("budgetDesc").textContent = s.budgetDesc;
       document.getElementById("availMoneyLabel").textContent = s.availMoneyLabel;
       document.getElementById("storageNoteText").textContent = s.storageNote;
+      document.getElementById("btnExportSave").textContent = s.exportBtn;
+      document.getElementById("btnImportSave").textContent = s.importBtn;
       document.getElementById("btnResetAll").textContent = s.resetBtn;
 
       // Priority Badges
@@ -2501,7 +2698,6 @@
       // Footer
       document.getElementById("bottomAllGuidesBtn").textContent = s.bottomAllGuides;
       document.getElementById("bottomDownloadBtn").textContent = s.bottomDownload;
-      document.getElementById("footerTagline").textContent = s.footerTagline;
       document.getElementById("footerColGuides").textContent = s.footerColGuides;
       document.getElementById("footerColExplore").textContent = s.footerColExplore;
 
@@ -2604,7 +2800,12 @@
         const saved = localStorage.getItem(STORAGE_KEY);
         if (saved) {
           const parsed = JSON.parse(saved);
-          appState = { ...appState, ...parsed, activeModalChapterId: null };
+          appState = {
+            ...appState,
+            ...parsed,
+            activeModalChapterId: null,
+            modalPriorityFilter: "ALL"
+          };
         }
       } catch (e) {
         console.warn("Erro ao carregar estado:", e);
@@ -2626,9 +2827,48 @@
       }
     }
 
-    function formatUSD(val) {
+    // EXPORTAR / IMPORTAR BACKUP DO PROGRESSO
+    function exportSaveCode() {
+      const s = t();
+      const payload = {
+        c: Object.keys(appState.checkedItems),
+        ch: appState.character,
+        m: appState.money
+      };
+      const code = "MYGTA6-" + btoa(JSON.stringify(payload));
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(code).catch(() => {});
+      }
+      prompt(s.exportSuccess, code);
+    }
+
+    function importSaveCode() {
+      const s = t();
+      const raw = prompt(s.importPrompt);
+      if (!raw) return;
+      try {
+        const clean = raw.trim().replace(/^MYGTA6-/, "");
+        const parsed = JSON.parse(atob(clean));
+        if (!Array.isArray(parsed.c)) throw new Error("Invalid");
+        const nextChecked = {};
+        parsed.c.forEach(id => { nextChecked[id] = true; });
+        appState.checkedItems = nextChecked;
+        if (["AMBOS", "JASON", "LUCIA"].includes(parsed.ch)) {
+          appState.character = parsed.ch;
+        }
+        appState.money = Math.max(0, Number(parsed.m) || 0);
+        saveState();
+        renderAll();
+        if (appState.activeModalChapterId !== null) renderModalContent();
+        alert(s.importSuccess);
+      } catch (e) {
+        alert(s.importError);
+      }
+    }
+
+    function formatCash(val) {
       const locale = appState.lang === "pt" ? "pt-BR" : "en-US";
-      return "US$ " + Number(val || 0).toLocaleString(locale);
+      return "$" + Number(val || 0).toLocaleString(locale);
     }
 
     function itemMatchesCharacter(item) {
@@ -2640,6 +2880,28 @@
       appState.character = char;
       saveState();
       renderAll();
+      if (appState.activeModalChapterId !== null) {
+        renderModalContent();
+      }
+    }
+
+    function syncMoneyInputs(val) {
+      appState.money = Math.max(0, Number(val) || 0);
+      saveState();
+      const inputs = [
+        document.getElementById("availableMoneyInput"),
+        document.getElementById("hudMoneyInput"),
+        document.getElementById("modalMoneyInput")
+      ];
+      inputs.forEach(inp => {
+        if (inp && document.activeElement !== inp) {
+          inp.value = appState.money;
+        }
+      });
+      renderBudgetSection();
+      if (appState.activeModalChapterId !== null) {
+        renderModalContent();
+      }
     }
 
     function getChapterCosts(chapter) {
@@ -2679,7 +2941,7 @@
         if (!q) return true;
         const inHeader =
           ch.title.toLowerCase().includes(q) ||
-          ch.location[lang].toLowerCase().includes(q) ||
+          ch.location.toLowerCase().includes(q) ||
           ch.summary[lang].toLowerCase().includes(q);
         const inItems = ch.items.some(i =>
           i.name[lang].toLowerCase().includes(q) ||
@@ -2699,7 +2961,7 @@
           ? `
             <div>
               <div class="meta-cell-label">${s.reserveLabel}</div>
-              <div class="meta-cell-val highlight-money">${formatUSD(ch.suggestedReserve)}</div>
+              <div class="meta-cell-val highlight-money">${formatCash(ch.suggestedReserve)}</div>
             </div>
           `
           : "";
@@ -2711,7 +2973,7 @@
               <div class="chapter-title-block">
                 <div class="chapter-kicker">${ch.kicker[lang]}</div>
                 <h3 class="chapter-name">${ch.title}</h3>
-                <div class="chapter-location">${ch.location[lang]}</div>
+                <div class="chapter-location">${ch.location}</div>
               </div>
             </div>
             <p class="chapter-summary">${ch.summary[lang]}</p>
@@ -2736,21 +2998,27 @@
 
     function renderBudgetSection() {
       const s = t();
-      document.querySelectorAll(".seg-btn").forEach(btn => {
+      document.querySelectorAll(".seg-btn, .hud-char-btn").forEach(btn => {
         btn.classList.toggle("active", btn.dataset.char === appState.character);
       });
 
       document.getElementById("charStatusText").textContent = s.charStatus[appState.character];
 
-      const moneyInput = document.getElementById("availableMoneyInput");
-      if (document.activeElement !== moneyInput) {
-        moneyInput.value = appState.money;
-      }
+      const inputs = [
+        document.getElementById("availableMoneyInput"),
+        document.getElementById("hudMoneyInput"),
+        document.getElementById("modalMoneyInput")
+      ];
+      inputs.forEach(inp => {
+        if (inp && document.activeElement !== inp) {
+          inp.value = appState.money;
+        }
+      });
 
       const money = Number(appState.money || 0);
       const hintEl = document.getElementById("moneyHintText");
       if (money > 0) {
-        hintEl.textContent = s.moneyHintFilled(formatUSD(money));
+        hintEl.textContent = s.moneyHintFilled(formatCash(money));
       } else {
         hintEl.textContent = s.moneyHintEmpty;
       }
@@ -2766,8 +3034,8 @@
             <div class="budget-row-info">
               <div class="budget-row-title">${s.chapterPrefix} ${ch.id}: ${toTitleCase(ch.title)}</div>
               <div class="budget-row-costs">
-                ${s.essentialsWord} <span class="${essClass}">${formatUSD(costs.essentialRemaining)}</span> ·
-                ${s.fullPlanWord} <span class="${fullClass}">${formatUSD(costs.fullRemaining)}</span>
+                ${s.essentialsWord} <span class="${essClass}">${formatCash(costs.essentialRemaining)}</span> ·
+                ${s.fullPlanWord} <span class="${fullClass}">${formatCash(costs.fullRemaining)}</span>
               </div>
             </div>
             <button class="btn-mini-guide" onclick="openChapterModal(${ch.id})">${s.openGuideBtn}</button>
@@ -2794,6 +3062,7 @@
 
     function openChapterModal(chapterId) {
       appState.activeModalChapterId = chapterId;
+      appState.modalPriorityFilter = "ALL";
       renderModalContent();
       document.getElementById("chapterModal").classList.add("open");
       document.body.style.overflow = "hidden";
@@ -2803,6 +3072,11 @@
       appState.activeModalChapterId = null;
       document.getElementById("chapterModal").classList.remove("open");
       document.body.style.overflow = "";
+    }
+
+    function setModalPriorityFilter(prioKey) {
+      appState.modalPriorityFilter = prioKey;
+      renderModalContent();
     }
 
     function toggleSpoilers() {
@@ -2831,7 +3105,15 @@
 
       document.getElementById("modalChapterKicker").textContent = ch.kicker[lang];
       document.getElementById("modalChapterTitle").textContent = ch.title;
-      document.getElementById("modalChapterLoc").textContent = ch.location[lang];
+      document.getElementById("modalChapterLoc").textContent = ch.location;
+
+      // Priority filter pills inside modal
+      document.getElementById("modalPriorityFilters").innerHTML = s.filterPills.map(p => `
+        <button class="prio-filter-pill ${appState.modalPriorityFilter === p.key ? "active" : ""}"
+                onclick="setModalPriorityFilter('${p.key}')">
+          ${p.label}
+        </button>
+      `).join("");
 
       const spoilerBanner = document.getElementById("spoilerStatusBanner");
       const spoilerBtn = document.getElementById("btnToggleSpoilers");
@@ -2847,11 +3129,11 @@
       document.getElementById("modalStatsBar").innerHTML = `
         <div>
           <div class="meta-cell-label">${s.essentialsRemaining}</div>
-          <div class="meta-cell-val highlight-money">${formatUSD(costs.essentialRemaining)}</div>
+          <div class="meta-cell-val highlight-money">${formatCash(costs.essentialRemaining)}</div>
         </div>
         <div>
           <div class="meta-cell-label">${s.fullPlanUpper}</div>
-          <div class="meta-cell-val">${formatUSD(costs.fullRemaining)}</div>
+          <div class="meta-cell-val">${formatCash(costs.fullRemaining)}</div>
         </div>
         <div>
           <div class="meta-cell-label">${s.progressUpper}</div>
@@ -2859,21 +3141,38 @@
         </div>
       `;
 
-      const visibleItems = ch.items.filter(itemMatchesCharacter);
+      const q = (document.getElementById("globalSearchInput").value || "").trim().toLowerCase();
+      const visibleItems = ch.items.filter(item => {
+        if (!itemMatchesCharacter(item)) return false;
+        if (appState.modalPriorityFilter !== "ALL" && item.priority !== appState.modalPriorityFilter) {
+          return false;
+        }
+        return true;
+      });
+
       const container = document.getElementById("modalChecklistContainer");
       const activeCharLabel = s.charTagMap[appState.character] || appState.character;
+
+      if (visibleItems.length === 0) {
+        container.innerHTML = `
+          <div class="checklist-group-title">${s.checklistHeader(activeCharLabel)}</div>
+          <p class="item-desc">${s.noItemsFiltered}</p>
+        `;
+        return;
+      }
 
       container.innerHTML = `
         <div class="checklist-group-title">${s.checklistHeader(activeCharLabel)}</div>
         ${visibleItems.map(item => {
           const checked = !!appState.checkedItems[item.id];
-          const priceLabel = item.cost === 0 ? s.freeLabel : formatUSD(item.cost);
+          const priceLabel = item.cost === 0 ? s.freeLabel : formatCash(item.cost);
           const blurClass = appState.spoilersUnlocked ? "" : "blurred";
           const priorityLabel = s.priorities[item.priority] ? s.priorities[item.priority].label : item.priority;
           const charLabel = s.charTagMap[item.character] || item.character;
+          const isSearchMatch = q && (item.name[lang].toLowerCase().includes(q) || item.desc[lang].toLowerCase().includes(q));
 
           return `
-            <div class="checklist-item ${checked ? "checked" : ""}" onclick="toggleChecklistItem('${item.id}')">
+            <div class="checklist-item ${checked ? "checked" : ""} ${isSearchMatch ? "search-match" : ""}" onclick="toggleChecklistItem('${item.id}')">
               <div class="custom-checkbox">${checked ? "✓" : ""}</div>
               <div class="item-content">
                 <div class="item-top-row">
@@ -2914,10 +3213,11 @@
       renderBudgetSection();
     }
 
-    document.getElementById("availableMoneyInput").addEventListener("input", (e) => {
-      appState.money = Math.max(0, Number(e.target.value) || 0);
-      saveState();
-      renderBudgetSection();
+    ["availableMoneyInput", "hudMoneyInput", "modalMoneyInput"].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) {
+        el.addEventListener("input", (e) => syncMoneyInputs(e.target.value));
+      }
     });
 
     document.getElementById("btnToggleSearch").addEventListener("click", () => {
@@ -2930,6 +3230,9 @@
 
     document.getElementById("globalSearchInput").addEventListener("input", (e) => {
       renderChapters(e.target.value);
+      if (appState.activeModalChapterId !== null) {
+        renderModalContent();
+      }
     });
 
     document.getElementById("btnToggleMenu").addEventListener("click", () => {
