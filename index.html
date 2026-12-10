@@ -8,8 +8,9 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="My GTA6" />
   <title>My GTA6 — Passo a Passo da História, Armas, Carros e Grana</title>
+  <link rel="icon" type="image/png" href="logo.png" />
   <link rel="manifest" href="manifest.json" />
-  <link rel="apple-touch-icon" href="icon.svg" />
+  <link rel="apple-touch-icon" href="logo.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
@@ -115,9 +116,18 @@
     .logo-brand {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 8px;
       text-decoration: none;
       position: relative;
+    }
+
+    .logo-badge-img {
+      width: 36px;
+      height: 36px;
+      border-radius: 9px;
+      object-fit: cover;
+      border: 1px solid rgba(255, 184, 0, 0.5);
+      box-shadow: 0 0 12px rgba(0, 245, 160, 0.2);
     }
 
     .logo-text {
@@ -128,13 +138,6 @@
       font-style: italic;
       line-height: 1;
       text-shadow: 2px 2px 0px var(--accent-primary);
-    }
-
-    .logo-palm {
-      color: var(--accent-primary);
-      width: 22px;
-      height: 22px;
-      margin-top: -6px;
     }
 
     .btn-guias-pill {
@@ -333,7 +336,11 @@
         font-size: 11px;
       }
       .logo-text {
-        font-size: 21px;
+        font-size: 20px;
+      }
+      .logo-badge-img {
+        width: 32px;
+        height: 32px;
       }
       .hud-cash-input {
         width: 78px;
@@ -1175,9 +1182,41 @@
 
     .footer-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
       gap: 24px;
       padding-top: 8px;
+    }
+
+    .footer-brand-box {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .footer-emblem-img {
+      width: 68px;
+      height: 68px;
+      border-radius: 14px;
+      object-fit: cover;
+      border: 1px solid rgba(255, 184, 0, 0.45);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5);
+    }
+
+    .publisher-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 8px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent-secondary);
+      background: rgba(0, 245, 160, 0.08);
+      border: 1px solid rgba(0, 245, 160, 0.25);
+      padding: 4px 9px;
+      border-radius: 6px;
     }
 
     .footer-col-title {
@@ -1601,10 +1640,8 @@
     <div class="topbar-inner">
       <div class="brand-group">
         <a href="#top" class="logo-brand" aria-label="My GTA6">
+          <img src="logo.png" alt="My GTA6 Emblem" class="logo-badge-img" />
           <span class="logo-text">MY GTA6</span>
-          <svg class="logo-palm" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M12 2C9.5 2 7.2 3.2 5.8 5.1C7.6 4.7 9.5 5.1 11 6.2C8.8 6.4 6.8 7.7 5.7 9.6C7.6 9.1 9.6 9.5 11.2 10.6L10.3 21H12.7L12.1 10.6C13.7 9.5 15.7 9.1 17.6 9.6C16.5 7.7 14.5 6.4 12.3 6.2C13.8 5.1 15.7 4.7 17.5 5.1C16.1 3.2 13.8 2 12 2Z"/>
-          </svg>
         </a>
         <button class="btn-guias-pill" id="topbarGuidesBtn" onclick="document.getElementById('capitulos').scrollIntoView()">ROTEIRO</button>
         <button class="btn-baixe-pill" id="topbarInstallBtn" onclick="handleInstallAction()">
@@ -1712,7 +1749,7 @@
       </div>
       <figcaption class="artwork-caption">
         <span id="artCaptionLeft">IMAGEM OFICIAL · ROCKSTAR GAMES</span>
-        <span class="tag-vice">MY GTA6 · LEONIDA</span>
+        <span class="tag-vice">MY GTA6 · V1B0R4</span>
       </figcaption>
     </figure>
 
@@ -1792,12 +1829,20 @@
       <button class="btn-ghost" id="bottomDownloadBtn" onclick="openInstallModal()">📲 INSTALAR APP (iOS / ANDROID)</button>
     </div>
 
-    <!-- RODAPÉ LIMPO -->
+    <!-- RODAPÉ COM EMBLEMA E ASSINATURA V1B0R4 -->
     <footer class="footer-grid">
       <div class="footer-brand-col">
-        <a href="#top" class="logo-brand">
-          <span class="logo-text">MY GTA6</span>
-        </a>
+        <div class="footer-brand-box">
+          <img src="logo.png" alt="My GTA6 Published by V1b0r4" class="footer-emblem-img" />
+          <div>
+            <a href="#top" class="logo-brand">
+              <span class="logo-text">MY GTA6</span>
+            </a>
+            <div>
+              <span class="publisher-tag" id="publisherBadgeText">PUBLICADO POR V1B0R4</span>
+            </div>
+          </div>
+        </div>
       </div>
 
       <div>
@@ -1902,6 +1947,7 @@
         downloadShort: "BAIXAR",
         appActive: "APP ATIVO",
         hudCashLabel: "SALDO",
+        publisherBadge: "PUBLICADO POR V1B0R4",
         searchPlaceholder: "Procurar arma, carro, capítulo ou item...",
         navLinks: [
           { href: "#capitulos", text: "Capítulos", active: true },
@@ -2041,6 +2087,7 @@
         downloadShort: "GET APP",
         appActive: "APP ACTIVE",
         hudCashLabel: "CASH",
+        publisherBadge: "PUBLISHED BY V1B0R4",
         searchPlaceholder: "Find weapon, car, chapter or item...",
         navLinks: [
           { href: "#capitulos", text: "Chapters", active: true },
@@ -2630,6 +2677,7 @@
       document.getElementById("modalCashLabel").textContent = s.hudCashLabel;
       document.getElementById("hudBtnBoth").textContent = s.bothBtn;
       document.getElementById("modalBtnBoth").textContent = s.bothBtn;
+      document.getElementById("publisherBadgeText").textContent = s.publisherBadge;
       document.getElementById("globalSearchInput").placeholder = s.searchPlaceholder;
 
       // Nav Drawer
